@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_denial_of_service_02",
+  "contract_file": "contracts/smartbugs/dataset/denial_of_service/dos_address.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.4.25",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: Medium\nConfidence: High\nDescription: AddCreditors pushes 350 addresses per call, can grow array large; emptyCreditors only works if >1500, potential gas limit issues.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.386960",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

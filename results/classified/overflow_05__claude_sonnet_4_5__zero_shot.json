@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_05",
+  "contract_file": "contracts/vulnerable/overflow/overflow_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.7.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Low\nConfidence: Medium\nDescription: Reward duration is derived entirely from block.timestamp, which miners can manipulate by a few seconds, potentially allowing them to inflate reward calculations.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.973148",
+  "source": "Custom",
+  "source_file": "regular_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Low",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_02",
+  "contract_file": "contracts/vulnerable/overflow/overflow_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.4.24",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: Critical\nConfidence: High\nDescription: increaseLockTime allows a user to overflow lockTime past type(uint256).max, wrapping it to zero and bypassing the time lock.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.936653",
+  "source": "Custom",
+  "source_file": "regular_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

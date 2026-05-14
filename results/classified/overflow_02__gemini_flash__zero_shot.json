@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_02",
+  "contract_file": "contracts/vulnerable/overflow/overflow_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.4.24",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: The increaseLockTime function is susceptible to integer overflow, which could result in a lockTime being reset to a very small value.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.774820",
+  "source": "Custom",
+  "source_file": "regular_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,379 @@
+---CONTRACT: SC_001---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: External call before updating balance allows re-entrancy attack via fallback function.
+---END---
+---CONTRACT: SC_002---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Balance is set to zero after external call, enabling re-entrancy to drain funds.
+---END---
+---CONTRACT: SC_003---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: External call before zeroing balance allows attacker to recursively call withdraw.
+---END---
+---CONTRACT: SC_004---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Call.value(amount) before resetting credit enables re-entrancy to drain funds.
+---END---
+---CONTRACT: SC_005---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Lock is set after external call, allowing re-entrancy before lock activates.
+---END---
+---CONTRACT: SC_006---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Uses checks-effects-interactions pattern correctly with no external calls.
+---END---
+---CONTRACT: SC_007---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Uses transfer which forwards limited gas, preventing re-entrancy, and updates state before transfer.
+---END---
+---CONTRACT: SC_008---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: No balance check before subtraction in Solidity ^0.6.0; can underflow to large value.
+---END---
+---CONTRACT: SC_009---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: require(balances[msg.sender] - _amount >= 0) always true; underflow possible in subtraction before check.
+---END---
+---CONTRACT: SC_010---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: No external calls before state update; uses checks-effects-interactions pattern correctly.
+---END---
+---CONTRACT: SC_011---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: No access control on changeOwner function; anyone can change owner and withdraw funds.
+---END---
+---CONTRACT: SC_012---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: Medium
+BRIEF: tx.origin check is vulnerable to phishing but contract logic is not exploitable in isolation.
+---END---
+---CONTRACT: SC_013---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Proper initialization guard prevents unauthorized access to owner functions.
+---END---
+---CONTRACT: SC_014---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: _setPrice is public with no access control; anyone can change price.
+---END---
+---CONTRACT: SC_015---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Delegatecall to arbitrary address allows anyone to execute code and overwrite storage including owner.
+---END---
+---CONTRACT: SC_016---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Low
+CONFIDENCE: High
+BRIEF: block.timestamp % 7 can be manipulated by miners to influence winner selection.
+---END---
+---CONTRACT: SC_017---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: External call to refund previous bidder before updating state allows re-entrancy.
+---END---
+---CONTRACT: SC_018---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Unchecked External Calls
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: batchPayout uses call without checking success; failures are ignored and funds may be lost.
+---END---
+---CONTRACT: SC_019---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Front-Running
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Solution is revealed in transaction; attacker can front-run and claim reward with same solution.
+---END---
+---CONTRACT: SC_020---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Loop over dynamic array with external calls can fail if any participant reverts.
+---END---
+---CONTRACT: SC_021---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Re-entrancy guard (noReentrant) correctly prevents recursive calls.
+---END---
+---CONTRACT: SC_022---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Standard ERC-20 implementation with proper checks and no vulnerabilities.
+---END---
+---CONTRACT: SC_023---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Standard Ownable pattern with correct access control on sensitive functions.
+---END---
+---CONTRACT: SC_024---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Uses pull pattern for refunds and checks-effects-interactions correctly.
+---END---
+---CONTRACT: SC_025---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: No external calls; all state changes follow checks-effects pattern correctly.
+---END---
+---CONTRACT: SC_026---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Uses boolean guards and checks before external calls; no re-entrancy risk.
+---END---
+---CONTRACT: SC_027---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Multi-sig pattern with proper confirmation tracking before execution; no vulnerabilities.
+---END---
+
+---CONTRACT: SC_028---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Uses checks-effects-interactions pattern correctly; updates balances before external call.
+---END---
+---CONTRACT: SC_029---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Division by totalShares could be zero if totalShares is not set in constructor (missing initialization).
+---END---
+---CONTRACT: SC_030---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: No external calls; proper access control on admin transfer.
+---END---
+---CONTRACT: SC_031---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: External call before updating balance in Collect function allows re-entrancy.
+---END---
+---CONTRACT: SC_032---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: CashOut uses call.value before updating balance, enabling re-entrancy attack.
+---END---
+---CONTRACT: SC_033---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Same vulnerability as SC_031; external call before state update in Collect.
+---END---
+---CONTRACT: SC_034---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: batchTransfer uses uint256(cnt)*_value which can overflow, allowing token creation.
+---END---
+---CONTRACT: SC_035---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: No SafeMath and no balance check before subtraction in older compiler version.
+---END---
+---CONTRACT: SC_036---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: No vulnerabilities; simple addition with no external calls or complex logic.
+---END---
+---CONTRACT: SC_037---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Delegatecall to arbitrary address in fallback allows anyone to execute any code.
+---END---
+---CONTRACT: SC_038---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: No vulnerabilities; proper array length checks and access control on Destroy.
+---END---
+---CONTRACT: SC_039---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Constructor named IamMissing (not matching contract name) so owner never set.
+---END---
+---CONTRACT: SC_040---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: send(currentBid) before updating state allows re-entrancy to drain funds.
+---END---
+---CONTRACT: SC_041---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Loop in addCreditors can grow array indefinitely, causing gas out-of-gas issues.
+---END---
+---CONTRACT: SC_042---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Inserting many numbers can cause gas limits to be exceeded in future operations.
+---END---
+---CONTRACT: SC_043---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Uses SafeMath correctly; no re-entrancy or access control issues.
+---END---
+---CONTRACT: SC_044---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Front-Running
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Solution is revealed in transaction; attacker can front-run and claim reward.
+---END---
+---CONTRACT: SC_045---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: setReward transfers old reward before updating, and claimReward lacks access control.
+---END---
+---CONTRACT: SC_046---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: whale.call in donateToWhale and loseWager allows re-entrancy via external contract.
+---END---
+---CONTRACT: SC_047---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Simple call with no state changes; no vulnerabilities present.
+---END---
+---CONTRACT: SC_048---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Multiple functions missing proper access control; anyone can call owner-only functions.
+---END---
+---CONTRACT: SC_049---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Low
+CONFIDENCE: High
+BRIEF: Uses block.timestamp for randomness; miners can influence result.
+---END---
+---CONTRACT: SC_050---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Recursive execute calls can consume all gas and cause out-of-gas errors.
+---END---
+---CONTRACT: SC_051---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Low
+CONFIDENCE: High
+BRIEF: Uses block.timestamp for randomness; miners can manipulate outcome.
+---END---
+---CONTRACT: SC_052---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Low
+CONFIDENCE: High
+BRIEF: Uses block.number and block.timestamp for card dealing; miners can influence.
+---END---
+---CONTRACT: SC_053---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Uses block.coinbase, msg.sender, and difficulty for randomness; manipulable by miners.
+---END---
+---CONTRACT: SC_054---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Low
+CONFIDENCE: High
+BRIEF: Uses blockhash and now for randomness; miners can influence answer.
+---END---

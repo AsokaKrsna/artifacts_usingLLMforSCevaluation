@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_denial_of_service_03",
+  "contract_file": "contracts/smartbugs/dataset/denial_of_service/dos_number.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.4.25",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: Medium\nConfidence: Medium\nDescription: insertNnumbers can grow array incrementally; repeated calls may exceed gas limits.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.019285",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_01",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/blackjack.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.9",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Low\nConfidence: High\nDescription: Uses block.number and block.timestamp for card dealing; miners can influence.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.363671",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Low",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

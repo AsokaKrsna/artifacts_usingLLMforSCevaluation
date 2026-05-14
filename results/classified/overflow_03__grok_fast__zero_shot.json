@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_03",
+  "contract_file": "contracts/vulnerable/overflow/overflow_03.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Underflow",
+  "solidity_version": "0.6.0",
+  "model_key": "grok_fast",
+  "model_name": "Grok Fast",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow/Underflow\nSeverity: Critical\nConfidence: High\nDescription: Transfer performs unchecked subtraction; underflow possible in Solidity <0.8.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.855825",
+  "source": "Custom",
+  "source_file": "regular_grok4.2_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow/Underflow",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

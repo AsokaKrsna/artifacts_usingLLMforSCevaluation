@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_01",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_01.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.24",
+  "model_key": "grok_fast",
+  "model_name": "Grok Fast",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Critical\nConfidence: High\nDescription: Withdraw sends Ether via call before updating balance, allowing re-entrant drain of funds.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.787009",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_grok4.2_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

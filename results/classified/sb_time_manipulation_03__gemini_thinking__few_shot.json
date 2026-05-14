@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_03",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/lottopollo.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.0",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: High\nConfidence: High\nDescription: Randomness generation is tied directly to the block timestamp, making the payout conditions easily predictable and exploitable.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.484593",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_05",
+  "contract_file": "contracts/vulnerable/overflow/overflow_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.7.0",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: High\nConfidence: Medium\nDescription: ClaimReward sends reward without checking if user actually has rewards; rewards[msg.sender] not read before zeroing.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.591794",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "High",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

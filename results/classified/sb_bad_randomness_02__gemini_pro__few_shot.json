@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_02",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/etheraffle.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.16",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: High\nConfidence: High\nDescription: Entropy sources like block.difficulty and block.coinbase are miner-controlled, making the raffle winner selection unfair.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.453737",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

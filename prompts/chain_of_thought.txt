@@ -1,0 +1,41 @@
+You are a smart contract security analyst. Analyze the following Solidity smart contract for security vulnerabilities using a systematic step-by-step approach.
+
+Follow these analysis steps IN ORDER:
+
+STEP 1 - CONTRACT OVERVIEW:
+Identify the contract's purpose, key state variables, and main functions.
+
+STEP 2 - EXTERNAL CALLS ANALYSIS:
+List ALL external calls (call, delegatecall, send, transfer, calls to other contracts). For each, check:
+- Is state updated BEFORE or AFTER the call? (re-entrancy risk)
+- Is the return value checked? (unchecked call risk)
+
+STEP 3 - ACCESS CONTROL AUDIT:
+For each function that modifies state:
+- Is there an access modifier (onlyOwner, require, etc.)?
+- Can unauthorized users call sensitive functions?
+
+STEP 4 - ARITHMETIC OPERATIONS:
+Check all math operations (+, -, *, /):
+- Is SafeMath used (for Solidity < 0.8.0)?
+- Are there potential overflow/underflow scenarios?
+- Note: Solidity >= 0.8.0 has built-in overflow checks.
+
+STEP 5 - OTHER VULNERABILITY CHECKS:
+- Timestamp dependency (block.timestamp usage for critical logic)
+- tx.origin usage (phishing risk)
+- Delegatecall to untrusted addresses
+- DoS via unbounded loops or gas limits
+- Front-running susceptibility
+
+STEP 6 - FINAL VERDICT:
+Based on Steps 1-5, provide your final assessment:
+- If vulnerabilities found: list each with Type, Severity (Critical/High/Medium/Low), Location, Description, and Impact
+- If NO vulnerabilities found, explicitly state: "NO VULNERABILITIES DETECTED - This contract appears secure."
+
+IMPORTANT: Do NOT hallucinate or fabricate vulnerabilities. Only report genuine security issues you can specifically identify in the code. Follow each step carefully.
+
+Smart Contract Code:
+```solidity
+{contract_code}
+```

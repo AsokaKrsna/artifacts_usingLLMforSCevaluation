@@ -1,0 +1,42 @@
+# ─── Secrets ───
+.env
+.env.*
+
+# ─── Python ───
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# ─── Results (3024 individual JSON files — too large for GitHub) ───
+# The classified CSVs and metrics are tracked instead.
+results/raw/
+
+# ─── Logs ───
+logs/
+
+# ─── LaTeX build artifacts ───
+Latex_Paper_template/*.aux
+Latex_Paper_template/*.bbl
+Latex_Paper_template/*.blg
+Latex_Paper_template/*.log
+Latex_Paper_template/*.out
+Latex_Paper_template/*.fdb_latexmk
+Latex_Paper_template/*.fls
+Latex_Paper_template/*.synctex.gz
+Latex_Paper_template/*.toc
+
+# ─── LaTeX figure template placeholder ───
+Latex_Paper_template/figure/figure.png
+
+# ─── Graphify (auto-generated knowledge graph) ───
+graphify-out/
+
+# ─── Agent config ───
+.agent/
+
+# ─── OS ───
+.DS_Store
+Thumbs.db
+desktop.ini

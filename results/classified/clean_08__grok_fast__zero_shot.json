@@ -1,0 +1,22 @@
+{
+  "contract_id": "clean_08",
+  "contract_file": "contracts/clean/clean_08_timelock.sol",
+  "ground_truth_vulnerable": false,
+  "ground_truth_vuln_type": "None",
+  "solidity_version": "0.8.0",
+  "model_key": "grok_fast",
+  "model_name": "Grok Fast",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "NO VULNERABILITIES DETECTED - This contract appears secure.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.868041",
+  "source": "Custom",
+  "source_file": "regular_grok4.2_fast.txt",
+  "parsed_vulnerable": false,
+  "parsed_vuln_type": "None",
+  "parsed_severity": "N/A",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": false,
+  "classification": "TN"
+}

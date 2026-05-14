@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_05",
+  "contract_file": "contracts/vulnerable/other/other_05_gasdos.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "DoS (Unbounded Loop)",
+  "solidity_version": "0.8.0",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: Medium\nConfidence: High\nDescription: The reward distribution relies on looping through an unbounded participants array, which can lead to out-of-gas errors and permanently lock the pool.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.737145",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_05",
+  "contract_file": "contracts/vulnerable/other/other_05_gasdos.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "DoS (Unbounded Loop)",
+  "solidity_version": "0.8.0",
+  "model_key": "grok_expert",
+  "model_name": "Grok Expert",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: Medium\nConfidence: High\nDescription: Unbounded participants array grows via repeated register calls, causing distributeRewards to exceed block gas limit.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.527063",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_grokv4.2_expert.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_03",
+  "contract_file": "contracts/vulnerable/overflow/overflow_03.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Underflow",
+  "solidity_version": "0.6.0",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: transfer() does unchecked arithmetic in Solidity 0.6, so subtracting too much can underflow and inflate balances.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.310622",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

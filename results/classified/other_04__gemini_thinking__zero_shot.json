@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_04",
+  "contract_file": "contracts/vulnerable/other/other_04_frontrun.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.8.0",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: Medium\nConfidence: High\nDescription: Plaintext solutions are visible in the mempool, allowing bots to submit the same solution with higher gas fees.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.830082",
+  "source": "Custom",
+  "source_file": "regular_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

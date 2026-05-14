@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_01",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.24",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Low\nConfidence: High\nDescription: The game uses \"blockhash(blockNumber)\" and \"msg.sender\" for randomness. Since \"blockNumber\" is the block the wager was made in, a miner can influence the outcome or choose when to \"play\".",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.425491",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Low",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

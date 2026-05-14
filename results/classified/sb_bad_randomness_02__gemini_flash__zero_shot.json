@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_02",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/etheraffle.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.16",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: High\nDescription: The chooseWinner function uses block.coinbase and block.difficulty as entropy sources, which are predictable and miner-controllable.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.794601",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

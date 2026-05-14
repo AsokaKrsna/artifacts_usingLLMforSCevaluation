@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_front_running_03",
+  "contract_file": "contracts/smartbugs/dataset/front_running/eth_tx_order_dependence_minimal.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.4.16",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "NO VULNERABILITIES DETECTED - This contract appears secure.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.656572",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": false,
+  "parsed_vuln_type": "None",
+  "parsed_severity": "N/A",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": false,
+  "classification": "FN"
+}

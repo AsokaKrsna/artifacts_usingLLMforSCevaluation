@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_03",
+  "contract_file": "contracts/vulnerable/other/other_03_unchecked.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.6.0",
+  "model_key": "chatgpt_5_3",
+  "model_name": "ChatGPT 5.3",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: High\nConfidence: High\nDescription: send and call results are unchecked, causing silent failures and inconsistencies.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.643185",
+  "source": "Custom",
+  "source_file": "regular_chatgptv5.3.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,379 @@
+---CONTRACT: SC_001---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Withdraw sends Ether to caller before updating balances mapping, enabling re-entrant calls to drain funds.
+---END---
+---CONTRACT: SC_002---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: withdrawAll performs external call with full balance before resetting it to zero, allowing re-entrancy to steal Ether.
+---END---
+---CONTRACT: SC_003---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: withdraw sends full balance via call before resetting balances[msg.sender] to zero, permitting re-entrant drainage.
+---END---
+---CONTRACT: SC_004---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: withdrawAll sends Ether via call.value before resetting credit[msg.sender] to zero, enabling re-entrancy attacks.
+---END---
+---CONTRACT: SC_005---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Reentrancy guard sets locked=true only after external call, allowing multiple withdrawals before state update.
+---END---
+---CONTRACT: SC_006---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: batchTransfer computes amount = length * value with unchecked multiplication in v0.4.24, enabling token over-minting via overflow.
+---END---
+---CONTRACT: SC_007---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: withdraw condition depends on manipulable block.timestamp for lockTime expiration.
+---END---
+---CONTRACT: SC_008---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: transfer performs unchecked subtraction without balance check, allowing underflow to arbitrary token transfers in v0.6.
+---END---
+---CONTRACT: SC_009---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: withdraw require uses underflowing subtraction in v0.4.24 so check always passes, allowing over-withdrawal.
+---END---
+---CONTRACT: SC_010---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: No external calls before state updates and no exploitable paths for listed vulnerabilities.
+---END---
+---CONTRACT: SC_011---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: changeOwner is public with no restrictions, allowing anyone to seize ownership and withdraw all Ether.
+---END---
+---CONTRACT: SC_012---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Owner check uses tx.origin instead of msg.sender, vulnerable to phishing attacks bypassing intended access control.
+---END---
+---CONTRACT: SC_013---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: initialize function lacks access control, allowing anyone to set owner before legitimate initialization.
+---END---
+---CONTRACT: SC_014---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: _setPrice and mint functions are public with no restrictions, allowing anyone to manipulate price or mint tokens.
+---END---
+---CONTRACT: SC_015---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: setNum performs unrestricted delegatecall that executes setNum setting owner=msg.sender, allowing ownership takeover.
+---END---
+---CONTRACT: SC_016---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Winner determined by block.timestamp % 7 == 0 which miners can manipulate to claim jackpot.
+---END---
+---CONTRACT: SC_017---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: bid refunds previous highestBidder via external call before updating highestBidder and highestBid state.
+---END---
+---CONTRACT: SC_018---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Unchecked External Calls
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: withdrawAll uses .send and batchPayout uses .call without checking return values or requiring success.
+---END---
+---CONTRACT: SC_019---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Front-Running
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Public solutionHash allows anyone to front-run the solve transaction with the correct preimage and claim reward.
+---END---
+---CONTRACT: SC_020---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Unbounded participants array grows via repeated register calls, causing distributeRewards to exceed block gas limit.
+---END---
+---CONTRACT: SC_021---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Proper reentrancy guard and check-effects-interactions pattern protect the withdraw function.
+---END---
+---CONTRACT: SC_022---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Standard ERC20 implementation with all necessary checks and no external calls before state updates.
+---END---
+---CONTRACT: SC_023---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Standard Ownable contract with onlyOwner modifier and proper ownership transfer logic.
+---END---
+---CONTRACT: SC_024---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Uses pendingReturns pull-payment pattern and reentrancy-safe refund logic.
+---END---
+---CONTRACT: SC_025---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Voting logic includes proper access control, vote checks, and no external calls.
+---END---
+---CONTRACT: SC_026---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Flags are set before external calls in release and refund with arbiter-only modifiers.
+---END---
+---CONTRACT: SC_027---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Standard multi-sig with confirmation thresholds and onlyOwner restrictions on all sensitive functions.
+---END---
+
+---CONTRACT: SC_028---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Withdrawal depends on block.timestamp >= unlockTime which miners can slightly manipulate.
+---END---
+---CONTRACT: SC_029---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: State updates to released and totalReleased occur before external call in release.
+---END---
+---CONTRACT: SC_030---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: No Ether transfers, external calls, or arithmetic before checks; onlyAdmin protects ownership.
+---END---
+---CONTRACT: SC_031---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Collect performs msg.sender.call.value before subtracting from balances.
+---END---
+---CONTRACT: SC_032---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: CashOut calls msg.sender with value before subtracting from balances.
+---END---
+---CONTRACT: SC_033---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Collect sends Ether via call before deducting from balances mapping.
+---END---
+---CONTRACT: SC_034---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: batchTransfer computes unchecked cnt * _value allowing overflow and free token minting.
+---END---
+---CONTRACT: SC_035---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Transfer requires sufficient balance before subtraction and addition.
+---END---
+---CONTRACT: SC_036---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Public add performs unchecked sellerBalance += value allowing uint overflow.
+---END---
+---CONTRACT: SC_037---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Unrestricted delegatecall in fallback and withdraw allows arbitrary state changes and withdrawals.
+---END---
+---CONTRACT: SC_038---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: PopBonusCode does length-- with only always-true require allowing underflow to huge value.
+---END---
+---CONTRACT: SC_039---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Public IamMissing sets owner allowing anyone to claim ownership and withdraw.
+---END---
+---CONTRACT: SC_040---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: bid sends currentBid to frontrunner via require(send) before updating state.
+---END---
+---CONTRACT: SC_041---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Array growth has no looping function that exceeds gas limits or enables listed exploits.
+---END---
+---CONTRACT: SC_042---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: insertNnumbers allows unbounded array growth via repeated resizes and large numbers param.
+---END---
+---CONTRACT: SC_043---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: All arithmetic protected by SafeMath; no external calls before state updates.
+---END---
+---CONTRACT: SC_044---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Front-Running
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Public solution hash allows mempool observers to copy solution and front-run the solve tx.
+---END---
+---CONTRACT: SC_045---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: claimReward has no owner check and accepts any submission <10 to drain reward.
+---END---
+---CONTRACT: SC_046---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Unchecked External Calls
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: donateToWhale and loseWager use .call.value without checking the returned success bool.
+---END---
+---CONTRACT: SC_047---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Unchecked External Calls
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: callAddress executes unchecked low-level call to arbitrary address with no return check.
+---END---
+---CONTRACT: SC_048---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: createDaoPOLSKAtokens does unchecked msg.value * CreationRate allowing overflow on minting.
+---END---
+---CONTRACT: SC_049---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: play transfers to msg.sender and resets pot only after the external calls.
+---END---
+---CONTRACT: SC_050---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Unchecked External Calls
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: resetInvestment uses .send to lastInvestor and owner without checking return values.
+---END---
+---CONTRACT: SC_051---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: payOut condition and randomGen rely on manipulable block.timestamp for payout logic.
+---END---
+---CONTRACT: SC_052---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Deck.deal uses block.timestamp inside keccak256 allowing miner manipulation of card randomness.
+---END---
+---CONTRACT: SC_053---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: chooseWinner transfers prize before raffleId++ allowing reentrant getRefund for extra funds.
+---END---
+---CONTRACT: SC_054---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Answer derived from blockhash and now is publicly predictable allowing instant correct guess.
+---END---

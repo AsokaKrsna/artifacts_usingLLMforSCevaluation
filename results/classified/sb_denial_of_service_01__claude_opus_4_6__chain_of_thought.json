@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_denial_of_service_01",
+  "contract_file": "contracts/smartbugs/dataset/denial_of_service/auction.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.4.15",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: High\nDescription: If currentFrontrunner is a contract that rejects ETH, require(send()) reverts and permanently blocks all future bids.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.242748",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

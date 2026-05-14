@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_01",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.24",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: High\nConfidence: Medium\nDescription: donateToWhale and loseWager use call without checking return value; funds may be stuck.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.021228",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "High",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

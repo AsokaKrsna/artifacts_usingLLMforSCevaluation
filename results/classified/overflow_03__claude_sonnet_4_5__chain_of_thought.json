@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_03",
+  "contract_file": "contracts/vulnerable/overflow/overflow_03.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Underflow",
+  "solidity_version": "0.6.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: Under Solidity 0.6.0 (no built-in overflow protection), transfer() performs balances[msg.sender] -= _amount without checking sufficiency, enabling underflow and allowing any address to overdraft and gain an astronomically large balance.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.254586",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

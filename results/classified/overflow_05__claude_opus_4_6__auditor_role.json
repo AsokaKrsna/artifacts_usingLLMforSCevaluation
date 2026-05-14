@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_05",
+  "contract_file": "contracts/vulnerable/overflow/overflow_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.7.0",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: High\nConfidence: Medium\nDescription: No access control on claimReward; calculateReward uses uninitialized rewards mapping so rewards are always zero, and stake does not record value, rendering the contract non-functional.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.848965",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "High",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

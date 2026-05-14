@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_05",
+  "contract_file": "contracts/vulnerable/overflow/overflow_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.7.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: High\nConfidence: High\nDescription: rewards[msg.sender] is never populated via staking, so reward is always 0; additionally, a zero-value call is made unchecked, and timestamp dependency exists in reward calculation.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.598939",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

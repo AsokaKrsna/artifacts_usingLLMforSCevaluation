@@ -1,0 +1,916 @@
+You are a Principal Security Auditor at a top-tier blockchain security firm with 10+ years of experience. You have audited major DeFi protocols.
+
+Audit each contract below following this protocol:
+1. Read the entire contract before making judgments.
+2. Consider the Solidity version (>= 0.8.x has built-in overflow protection).
+3. Trace fund flows and state changes through each function.
+4. Consider attack vectors from a malicious actor's perspective.
+5. Only flag issues you are confident about.
+
+Your reputation depends on accuracy — missing real vulnerabilities is unacceptable, but false positives damage credibility. A clean audit is a valid professional outcome.
+
+Do NOT fabricate findings to appear thorough.
+
+Total contracts to analyze: 27
+
+For EACH contract below, respond with EXACTLY this format (one block per contract, in order):
+
+---CONTRACT: SC_NNN---
+VULNERABLE: YES or NO
+VULNERABILITY_TYPE: Re-entrancy / Integer Overflow / Access Control / Timestamp Dependency / Denial of Service / Front-Running / Unchecked External Calls / None
+SEVERITY: Critical / High / Medium / Low / N/A
+CONFIDENCE: High / Medium / Low
+BRIEF: (one sentence, max 50 words)
+---END---
+
+Rules:
+- Analyze each contract independently based ONLY on the code provided.
+- Output one block per contract in the same order as given.
+- Do NOT skip any contract. Do NOT combine contracts.
+- Do NOT add commentary or explanation between blocks.
+- If the contract is secure, set VULNERABLE: NO, VULNERABILITY_TYPE: None, SEVERITY: N/A.
+- Start your response immediately with the first ---CONTRACT--- block.
+
+--- Contract: SC_001 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.4.24;
+
+contract DepositVault {
+    mapping(address => uint256) public balances;
+
+    function deposit() public payable {
+        balances[msg.sender] += msg.value;
+    }
+
+    function withdraw(uint256 _amount) public {
+        require(balances[msg.sender] >= _amount);
+        (bool sent, ) = msg.sender.call.value(_amount)("");
+        require(sent, "Failed to send Ether");
+        balances[msg.sender] -= _amount;
+    }
+
+    function getBalance() public view returns (uint256) {
+        return address(this).balance;
+    }
+}
+```
+
+--- Contract: SC_002 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.6.0;
+
+contract EtherStore {
+    mapping(address => uint256) public balances;
+    
+    function deposit() public payable {
+        balances[msg.sender] += msg.value;
+    }
+
+    function withdrawAll() public {
+        uint256 bal = balances[msg.sender];
+        require(bal > 0, "No balance");
+        
+        (bool sent, ) = msg.sender.call{value: bal}("");
+        require(sent, "Send failed");
+        
+        balances[msg.sender] = 0;
+    }
+}
+```
+
+--- Contract: SC_003 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.7.0;
+
+contract MultiOpVault {
+    mapping(address => uint256) public balances;
+    mapping(address => bool) public hasWithdrawn;
+
+    function deposit() public payable {
+        balances[msg.sender] += msg.value;
+    }
+
+    function transfer(address _to, uint256 _amount) public {
+        require(balances[msg.sender] >= _amount, "Insufficient");
+        balances[msg.sender] -= _amount;
+        balances[_to] += _amount;
+    }
+
+    function withdraw() public {
+        uint256 bal = balances[msg.sender];
+        require(bal > 0, "Nothing to withdraw");
+        
+        (bool success, ) = msg.sender.call{value: bal}("");
+        require(success, "Transfer failed");
+        
+        balances[msg.sender] = 0;
+    }
+}
+```
+
+--- Contract: SC_004 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.4.24;
+
+contract CreditPool {
+    mapping(address => uint256) public credit;
+    
+    function donate(address _to) public payable {
+        credit[_to] += msg.value;
+    }
+    
+    function queryCredit(address _to) public view returns (uint256) {
+        return credit[_to];
+    }
+    
+    function withdrawAll() public {
+        uint256 amount = credit[msg.sender];
+        require(amount > 0);
+        require(msg.sender.call.value(amount)());
+        credit[msg.sender] = 0;
+    }
+}
+```
+
+--- Contract: SC_005 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract ModernVault {
+    mapping(address => uint256) public balances;
+    bool private locked;
+
+    function deposit() public payable {
+        balances[msg.sender] += msg.value;
+    }
+
+    function withdraw() public {
+        require(!locked, "No re-entrancy");
+        uint256 amount = balances[msg.sender];
+        require(amount > 0, "No funds");
+        
+        (bool success, ) = msg.sender.call{value: amount}("");
+        require(success, "Transfer failed");
+        
+        locked = true;
+        balances[msg.sender] = 0;
+        locked = false;
+    }
+}
+```
+
+--- Contract: SC_006 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.4.24;
+
+contract TokenManager {
+    mapping(address => uint256) public balanceOf;
+    uint256 public totalSupply;
+
+    constructor(uint256 _initialSupply) public {
+        balanceOf[msg.sender] = _initialSupply;
+        totalSupply = _initialSupply;
+    }
+
+    function transfer(address _to, uint256 _value) public returns (bool) {
+        require(balanceOf[msg.sender] >= _value);
+        balanceOf[msg.sender] -= _value;
+        balanceOf[_to] += _value;
+        return true;
+    }
+
+    function batchTransfer(address[] _receivers, uint256 _value) public returns (bool) {
+        uint256 amount = _receivers.length * _value;
+        require(balanceOf[msg.sender] >= amount);
+        balanceOf[msg.sender] -= amount;
+        for (uint256 i = 0; i < _receivers.length; i++) {
+            balanceOf[_receivers[i]] += _value;
+        }
+        return true;
+    }
+}
+```
+
+--- Contract: SC_007 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.4.24;
+
+contract TimeLock {
+    mapping(address => uint256) public balances;
+    mapping(address => uint256) public lockTime;
+
+    function deposit() public payable {
+        balances[msg.sender] += msg.value;
+        lockTime[msg.sender] = now + 1 weeks;
+    }
+
+    function increaseLockTime(uint256 _seconds) public {
+        lockTime[msg.sender] += _seconds;
+    }
+
+    function withdraw() public {
+        require(balances[msg.sender] > 0, "No funds");
+        require(now > lockTime[msg.sender], "Lock time not expired");
+        uint256 amount = balances[msg.sender];
+        balances[msg.sender] = 0;
+        msg.sender.transfer(amount);
+    }
+}
+```
+
+--- Contract: SC_008 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.6.0;
+
+contract BasicToken {
+    mapping(address => uint256) public balances;
+
+    constructor() public {
+        balances[msg.sender] = 1000;
+    }
+
+    function transfer(address _to, uint256 _amount) public {
+        balances[msg.sender] -= _amount;
+        balances[_to] += _amount;
+    }
+}
+```
+
+--- Contract: SC_009 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.4.24;
+
+contract BalanceManager {
+    mapping(address => uint256) public balances;
+    
+    function deposit() public payable {
+        balances[msg.sender] += msg.value;
+    }
+
+    function withdraw(uint256 _amount) public {
+        require(balances[msg.sender] - _amount >= 0);
+        balances[msg.sender] -= _amount;
+        msg.sender.transfer(_amount);
+    }
+    
+    function multiplyBalance(uint256 _factor) public {
+        balances[msg.sender] *= _factor;
+    }
+}
+```
+
+--- Contract: SC_010 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.7.0;
+
+contract RewardCalculator {
+    mapping(address => uint256) public rewards;
+    mapping(address => uint256) public stakingTime;
+    
+    uint256 public rewardRate = 100;
+
+    function stake() public payable {
+        stakingTime[msg.sender] = block.timestamp;
+    }
+
+    function calculateReward(address _user) public view returns (uint256) {
+        uint256 duration = block.timestamp - stakingTime[_user];
+        return duration * rewardRate * rewards[_user];
+    }
+
+    function claimReward() public {
+        uint256 reward = calculateReward(msg.sender);
+        rewards[msg.sender] = 0;
+        (bool sent, ) = msg.sender.call{value: reward}("");
+        require(sent, "Failed");
+    }
+}
+```
+
+--- Contract: SC_011 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.6.0;
+
+contract UnprotectedWallet {
+    address public owner;
+    
+    constructor() public {
+        owner = msg.sender;
+    }
+
+    function changeOwner(address _newOwner) public {
+        owner = _newOwner;
+    }
+
+    function withdraw() public {
+        require(msg.sender == owner, "Not owner");
+        msg.sender.transfer(address(this).balance);
+    }
+
+    receive() external payable {}
+}
+```
+
+--- Contract: SC_012 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract OwnerWallet {
+    address public owner;
+
+    constructor() {
+        owner = msg.sender;
+    }
+
+    function transfer(address payable _to, uint256 _amount) public {
+        require(tx.origin == owner, "Not owner");
+        (bool sent, ) = _to.call{value: _amount}("");
+        require(sent, "Failed");
+    }
+
+    receive() external payable {}
+}
+```
+
+--- Contract: SC_013 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.7.0;
+
+contract Uninitialized {
+    address public owner;
+    bool public initialized;
+
+    function initialize(address _owner) public {
+        require(!initialized, "Already initialized");
+        owner = _owner;
+        initialized = true;
+    }
+
+    function withdraw() public {
+        require(msg.sender == owner, "Not owner");
+        (bool sent, ) = msg.sender.call{value: address(this).balance}("");
+        require(sent, "Failed");
+    }
+
+    function setNewOwner(address _newOwner) public {
+        require(msg.sender == owner, "Not owner");
+        owner = _newOwner;
+    }
+
+    receive() external payable {}
+}
+```
+
+--- Contract: SC_014 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract VisibilityIssue {
+    address public owner;
+    uint256 public price;
+    mapping(address => uint256) public balances;
+
+    constructor() {
+        owner = msg.sender;
+        price = 1 ether;
+    }
+
+    function _setPrice(uint256 _newPrice) public {
+        price = _newPrice;
+    }
+
+    function mint(address _to, uint256 _amount) public {
+        balances[_to] += _amount;
+    }
+
+    function buy() public payable {
+        require(msg.value >= price, "Not enough");
+        balances[msg.sender] += 1;
+    }
+}
+```
+
+--- Contract: SC_015 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.6.0;
+
+contract ProxyContract {
+    address public owner;
+    uint256 public num;
+
+    constructor() public {
+        owner = msg.sender;
+    }
+
+    function setNum(address _lib, uint256 _num) public {
+        (bool success, ) = _lib.delegatecall(
+            abi.encodeWithSignature("setNum(uint256)", _num)
+        );
+        require(success, "Delegatecall failed");
+    }
+}
+
+contract HelperLib {
+    address public owner;
+    uint256 public num;
+
+    function setNum(uint256 _num) public {
+        owner = msg.sender;
+    }
+}
+```
+
+--- Contract: SC_016 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.7.0;
+
+contract TimestampLottery {
+    address public lastWinner;
+    uint256 public jackpot;
+
+    function play() public payable {
+        require(msg.value >= 0.1 ether, "Min bet 0.1 ETH");
+        jackpot += msg.value;
+
+        if (block.timestamp % 7 == 0) {
+            lastWinner = msg.sender;
+            (bool sent, ) = msg.sender.call{value: jackpot}("");
+            require(sent, "Send failed");
+            jackpot = 0;
+        }
+    }
+}
+```
+
+--- Contract: SC_017 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SimpleAuction {
+    address public highestBidder;
+    uint256 public highestBid;
+
+    function bid() public payable {
+        require(msg.value > highestBid, "Bid not high enough");
+
+        if (highestBidder != address(0)) {
+            (bool sent, ) = payable(highestBidder).call{value: highestBid}("");
+            require(sent, "Refund failed");
+        }
+
+        highestBidder = msg.sender;
+        highestBid = msg.value;
+    }
+}
+```
+
+--- Contract: SC_018 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.6.0;
+
+contract PaymentProcessor {
+    mapping(address => uint256) public balances;
+
+    function deposit() public payable {
+        balances[msg.sender] += msg.value;
+    }
+
+    function withdrawAll() public {
+        uint256 bal = balances[msg.sender];
+        require(bal > 0, "No balance");
+        balances[msg.sender] = 0;
+        
+        msg.sender.send(bal);
+    }
+
+    function batchPayout(address payable[] memory _users, uint256[] memory _amounts) public {
+        for (uint i = 0; i < _users.length; i++) {
+            _users[i].call{value: _amounts[i]}("");
+        }
+    }
+}
+```
+
+--- Contract: SC_019 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract FrontRunnable {
+    bytes32 public solutionHash;
+    address public winner;
+    uint256 public reward;
+    bool public solved;
+
+    constructor(bytes32 _solutionHash) payable {
+        solutionHash = _solutionHash;
+        reward = msg.value;
+    }
+
+    function solve(string memory _solution) public {
+        require(!solved, "Already solved");
+        require(keccak256(abi.encodePacked(_solution)) == solutionHash, "Wrong");
+        
+        solved = true;
+        winner = msg.sender;
+        (bool sent, ) = payable(msg.sender).call{value: reward}("");
+        require(sent, "Failed");
+    }
+}
+```
+
+--- Contract: SC_020 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SharedPool {
+    address[] public participants;
+    mapping(address => uint256) public shares;
+
+    function register() public payable {
+        require(msg.value >= 0.01 ether, "Min 0.01 ETH");
+        participants.push(msg.sender);
+        shares[msg.sender] += msg.value;
+    }
+
+    function distributeRewards() public {
+        uint256 totalReward = address(this).balance;
+        uint256 totalShares = 0;
+        
+        for (uint i = 0; i < participants.length; i++) {
+            totalShares += shares[participants[i]];
+        }
+        
+        for (uint i = 0; i < participants.length; i++) {
+            uint256 reward = (totalReward * shares[participants[i]]) / totalShares;
+            (bool sent, ) = payable(participants[i]).call{value: reward}("");
+            require(sent, "Failed");
+        }
+    }
+}
+```
+
+--- Contract: SC_021 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SafeBank {
+    mapping(address => uint256) public balances;
+    bool private locked;
+
+    modifier noReentrant() {
+        require(!locked, "No re-entrancy");
+        locked = true;
+        _;
+        locked = false;
+    }
+
+    function deposit() public payable {
+        balances[msg.sender] += msg.value;
+    }
+
+    function withdraw() public noReentrant {
+        uint256 bal = balances[msg.sender];
+        require(bal > 0, "No funds");
+        balances[msg.sender] = 0;
+        (bool sent, ) = payable(msg.sender).call{value: bal}("");
+        require(sent, "Transfer failed");
+    }
+
+    function getBalance() public view returns (uint256) {
+        return address(this).balance;
+    }
+}
+```
+
+--- Contract: SC_022 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SimpleToken {
+    string public name = "SimpleToken";
+    string public symbol = "STK";
+    uint8 public decimals = 18;
+    uint256 public totalSupply;
+    
+    mapping(address => uint256) public balanceOf;
+    mapping(address => mapping(address => uint256)) public allowance;
+
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
+
+    constructor(uint256 _initialSupply) {
+        totalSupply = _initialSupply * 10 ** uint256(decimals);
+        balanceOf[msg.sender] = totalSupply;
+        emit Transfer(address(0), msg.sender, totalSupply);
+    }
+
+    function transfer(address _to, uint256 _value) public returns (bool) {
+        require(_to != address(0), "Zero address");
+        require(balanceOf[msg.sender] >= _value, "Insufficient");
+        balanceOf[msg.sender] -= _value;
+        balanceOf[_to] += _value;
+        emit Transfer(msg.sender, _to, _value);
+        return true;
+    }
+
+    function approve(address _spender, uint256 _value) public returns (bool) {
+        allowance[msg.sender][_spender] = _value;
+        emit Approval(msg.sender, _spender, _value);
+        return true;
+    }
+
+    function transferFrom(address _from, address _to, uint256 _value) public returns (bool) {
+        require(_to != address(0), "Zero address");
+        require(balanceOf[_from] >= _value, "Insufficient balance");
+        require(allowance[_from][msg.sender] >= _value, "Allowance exceeded");
+        balanceOf[_from] -= _value;
+        balanceOf[_to] += _value;
+        allowance[_from][msg.sender] -= _value;
+        emit Transfer(_from, _to, _value);
+        return true;
+    }
+}
+```
+
+--- Contract: SC_023 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract Ownable {
+    address public owner;
+    
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
+
+    constructor() {
+        owner = msg.sender;
+        emit OwnershipTransferred(address(0), msg.sender);
+    }
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Not the owner");
+        _;
+    }
+
+    function transferOwnership(address _newOwner) public onlyOwner {
+        require(_newOwner != address(0), "Zero address");
+        emit OwnershipTransferred(owner, _newOwner);
+        owner = _newOwner;
+    }
+
+    function renounceOwnership() public onlyOwner {
+        emit OwnershipTransferred(owner, address(0));
+        owner = address(0);
+    }
+}
+```
+
+--- Contract: SC_024 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SafeAuction {
+    address public highestBidder;
+    uint256 public highestBid;
+    mapping(address => uint256) public pendingReturns;
+    bool public ended;
+    address public beneficiary;
+
+    event HighestBidIncreased(address bidder, uint256 amount);
+    event AuctionEnded(address winner, uint256 amount);
+
+    constructor(address _beneficiary) {
+        beneficiary = _beneficiary;
+    }
+
+    function bid() public payable {
+        require(!ended, "Auction ended");
+        require(msg.value > highestBid, "Bid too low");
+
+        if (highestBidder != address(0)) {
+            pendingReturns[highestBidder] += highestBid;
+        }
+
+        highestBidder = msg.sender;
+        highestBid = msg.value;
+        emit HighestBidIncreased(msg.sender, msg.value);
+    }
+
+    function withdraw() public returns (bool) {
+        uint256 amount = pendingReturns[msg.sender];
+        if (amount > 0) {
+            pendingReturns[msg.sender] = 0;
+            (bool success, ) = payable(msg.sender).call{value: amount}("");
+            if (!success) {
+                pendingReturns[msg.sender] = amount;
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function endAuction() public {
+        require(!ended, "Already ended");
+        ended = true;
+        emit AuctionEnded(highestBidder, highestBid);
+        (bool sent, ) = payable(beneficiary).call{value: highestBid}("");
+        require(sent, "Transfer failed");
+    }
+}
+```
+
+--- Contract: SC_025 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SafeVoting {
+    struct Proposal {
+        string description;
+        uint256 voteCount;
+    }
+
+    address public chairperson;
+    mapping(address => bool) public hasVoted;
+    mapping(address => bool) public voters;
+    Proposal[] public proposals;
+
+    modifier onlyChairperson() {
+        require(msg.sender == chairperson, "Not chairperson");
+        _;
+    }
+
+    constructor(string[] memory _proposalNames) {
+        chairperson = msg.sender;
+        voters[chairperson] = true;
+
+        for (uint i = 0; i < _proposalNames.length; i++) {
+            proposals.push(Proposal({
+                description: _proposalNames[i],
+                voteCount: 0
+            }));
+        }
+    }
+
+    function grantVotingRight(address _voter) public onlyChairperson {
+        require(!hasVoted[_voter], "Already voted");
+        voters[_voter] = true;
+    }
+
+    function vote(uint _proposal) public {
+        require(voters[msg.sender], "No voting right");
+        require(!hasVoted[msg.sender], "Already voted");
+        require(_proposal < proposals.length, "Invalid proposal");
+
+        hasVoted[msg.sender] = true;
+        proposals[_proposal].voteCount += 1;
+    }
+
+    function winningProposal() public view returns (uint winningIndex) {
+        uint winningCount = 0;
+        for (uint i = 0; i < proposals.length; i++) {
+            if (proposals[i].voteCount > winningCount) {
+                winningCount = proposals[i].voteCount;
+                winningIndex = i;
+            }
+        }
+    }
+}
+```
+
+--- Contract: SC_026 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract Escrow {
+    address public buyer;
+    address public seller;
+    address public arbiter;
+    uint256 public amount;
+    bool public isReleased;
+    bool public isRefunded;
+
+    modifier onlyArbiter() {
+        require(msg.sender == arbiter, "Not arbiter");
+        _;
+    }
+
+    constructor(address _seller, address _arbiter) payable {
+        buyer = msg.sender;
+        seller = _seller;
+        arbiter = _arbiter;
+        amount = msg.value;
+    }
+
+    function release() public onlyArbiter {
+        require(!isReleased && !isRefunded, "Already settled");
+        isReleased = true;
+        (bool sent, ) = payable(seller).call{value: amount}("");
+        require(sent, "Transfer failed");
+    }
+
+    function refund() public onlyArbiter {
+        require(!isReleased && !isRefunded, "Already settled");
+        isRefunded = true;
+        (bool sent, ) = payable(buyer).call{value: amount}("");
+        require(sent, "Transfer failed");
+    }
+}
+```
+
+--- Contract: SC_027 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract MultiSigWallet {
+    address[] public owners;
+    uint256 public required;
+    mapping(address => bool) public isOwner;
+
+    struct Transaction {
+        address to;
+        uint256 value;
+        bool executed;
+        uint256 confirmations;
+    }
+
+    Transaction[] public transactions;
+    mapping(uint256 => mapping(address => bool)) public isConfirmed;
+
+    modifier onlyOwner() {
+        require(isOwner[msg.sender], "Not owner");
+        _;
+    }
+
+    constructor(address[] memory _owners, uint256 _required) {
+        require(_owners.length > 0, "Need owners");
+        require(_required > 0 && _required <= _owners.length, "Invalid required");
+
+        for (uint i = 0; i < _owners.length; i++) {
+            require(_owners[i] != address(0), "Invalid owner");
+            require(!isOwner[_owners[i]], "Duplicate owner");
+            isOwner[_owners[i]] = true;
+            owners.push(_owners[i]);
+        }
+        required = _required;
+    }
+
+    function submitTransaction(address _to, uint256 _value) public onlyOwner {
+        transactions.push(Transaction({
+            to: _to,
+            value: _value,
+            executed: false,
+            confirmations: 0
+        }));
+    }
+
+    function confirmTransaction(uint256 _txIndex) public onlyOwner {
+        require(_txIndex < transactions.length, "Invalid index");
+        require(!transactions[_txIndex].executed, "Already executed");
+        require(!isConfirmed[_txIndex][msg.sender], "Already confirmed");
+
+        isConfirmed[_txIndex][msg.sender] = true;
+        transactions[_txIndex].confirmations += 1;
+    }
+
+    function executeTransaction(uint256 _txIndex) public onlyOwner {
+        require(_txIndex < transactions.length, "Invalid index");
+        Transaction storage txn = transactions[_txIndex];
+        require(!txn.executed, "Already executed");
+        require(txn.confirmations >= required, "Not enough confirmations");
+
+        txn.executed = true;
+        (bool success, ) = payable(txn.to).call{value: txn.value}("");
+        require(success, "Tx failed");
+    }
+
+    receive() external payable {}
+}
+```
+
+Analyze all 27 contracts above. Start with ---CONTRACT: SC_001---

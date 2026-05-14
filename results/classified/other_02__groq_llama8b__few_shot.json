@@ -1,0 +1,17 @@
+{
+  "contract_id": "other_02",
+  "contract_file": "contracts/vulnerable/other/other_02_dos.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.8.0",
+  "model_key": "groq_llama8b",
+  "model_name": "Llama 3.1 8B",
+  "model_tier": "Open-Source Small",
+  "prompt_strategy": "few_shot",
+  "response": "Analysis: VULNERABILITY DETECTED\n\n1. Vulnerability Type: Re-entrancy\n2. Severity: Critical\n3. Location: bid() function, line: `(bool sent, ) = payable(highestBidder).call{value: highestBid}(\"\");`\n4. Description of the issue: State update (highestBidder = msg.sender; highestBid = msg.value;) occurs AFTER the external call (payable(highestBidder).call{value: highestBid}(\"\")). An attacker can re-enter bid() before the refund is processed.\n5. Potential impact: Complete drainage of contract funds.\n\nNote: This vulnerability is similar to the one in Example 1 (Vulnerable - Re-entrancy). The state update should occur before the external call to prevent re-entrancy attacks.",
+  "error": null,
+  "timestamp": "2026-04-15T23:28:48.765074",
+  "source": "Custom",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

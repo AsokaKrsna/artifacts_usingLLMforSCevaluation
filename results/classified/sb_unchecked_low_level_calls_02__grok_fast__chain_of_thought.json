@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_02",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.10",
+  "model_key": "grok_fast",
+  "model_name": "Grok Fast",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: High\nConfidence: High\nDescription: Unchecked low-level call to arbitrary address.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.169337",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_grok4.2_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_02",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/etheraffle.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.16",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: Medium\nConfidence: Medium\nDescription: The raffle’s winner selection is based on publicly observable values, allowing an attacker or miner to game transaction ordering and ticket acquisition.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.332178",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

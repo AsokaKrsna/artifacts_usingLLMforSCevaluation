@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_02",
+  "contract_file": "contracts/vulnerable/overflow/overflow_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.4.24",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: High\nDescription: Uses now (block.timestamp) for lock enforcement; miners can manipulate timestamp slightly, and increaseLockTime with a huge value can cause overflow on ^0.4.24.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.596253",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_02",
+  "contract_file": "contracts/vulnerable/overflow/overflow_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.4.24",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: Uses Solidity ^0.4.24; in increaseLockTime(), lockTime[msg.sender] += _seconds can overflow, wrapping the timestamp to a past value and allowing immediate withdrawal bypassing the intended time lock.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.882318",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

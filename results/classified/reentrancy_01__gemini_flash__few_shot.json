@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_01",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_01.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.24",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Critical\nConfidence: High\nDescription: The contract uses an external call to send Ether before updating the user's balance, allowing an attacker to recursively call the withdraw function and drain funds.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.393774",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

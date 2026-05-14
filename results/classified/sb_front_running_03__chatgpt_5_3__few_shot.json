@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_front_running_03",
+  "contract_file": "contracts/smartbugs/dataset/front_running/eth_tx_order_dependence_minimal.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.4.16",
+  "model_key": "chatgpt_5_3",
+  "model_name": "ChatGPT 5.3",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: Medium\nConfidence: High\nDescription: Reward claim condition can be exploited via transaction ordering dependence.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.302149",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_chatgptv5.3.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

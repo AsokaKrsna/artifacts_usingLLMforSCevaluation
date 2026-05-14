@@ -1,0 +1,22 @@
+{
+  "contract_id": "access_05",
+  "contract_file": "contracts/vulnerable/access_control/access_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Delegatecall to Untrusted Address",
+  "solidity_version": "0.6.0",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: High\nConfidence: High\nDescription: Allowing arbitrary delegatecalls to a user-supplied address permits an attacker to execute malicious logic in the contract's context and overwrite the owner storage slot.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.734044",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

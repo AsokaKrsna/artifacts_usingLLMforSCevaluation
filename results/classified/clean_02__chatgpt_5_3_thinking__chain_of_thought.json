@@ -1,0 +1,22 @@
+{
+  "contract_id": "clean_02",
+  "contract_file": "contracts/clean/clean_02_token.sol",
+  "ground_truth_vulnerable": false,
+  "ground_truth_vuln_type": "None",
+  "solidity_version": "0.8.0",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: Medium\nConfidence: Medium\nDescription: approve overwrites allowances directly, leaving the standard ERC20 allowance race that can be front-run by a spender.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.952664",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "FP"
+}

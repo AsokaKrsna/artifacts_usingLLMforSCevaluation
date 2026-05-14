@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_denial_of_service_02",
+  "contract_file": "contracts/smartbugs/dataset/denial_of_service/dos_address.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.4.25",
+  "model_key": "grok_fast",
+  "model_name": "Grok Fast",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: Medium\nConfidence: High\nDescription: addCreditors can push array beyond gas limits, causing DoS on emptyCreditors.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.165826",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_grok4.2_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

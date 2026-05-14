@@ -1,0 +1,431 @@
+---CONTRACT: SC_001---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.24 (no overflow protection) and calls msg.sender.call.value(_amount)("") before decrementing balances[msg.sender], enabling a classic re-entrancy attack to drain the contract.
+---END---
+
+---CONTRACT: SC_002---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Balance is read and set to zero only AFTER the external call msg.sender.call{value: bal}(""), allowing a malicious fallback to re-enter withdrawAll() before balances[msg.sender] is zeroed.
+---END---
+
+---CONTRACT: SC_003---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: In withdraw(), the external call msg.sender.call{value: bal}("") is made before balances[msg.sender] = 0, enabling re-entrancy; additionally uses Solidity ^0.7.0 which lacks built-in overflow protection.
+---END---
+
+---CONTRACT: SC_004---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.24; withdrawAll() calls msg.sender.call.value(amount)() before zeroing credit[msg.sender], allowing a malicious contract's fallback to re-enter and drain all funds.
+---END---
+
+---CONTRACT: SC_005---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: The reentrancy guard (locked = true) is set AFTER the external call, not before, so the lock is useless; a re-entrant call can bypass it and drain the contract before balances are cleared.
+---END---
+
+---CONTRACT: SC_006---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.24 (no SafeMath); in batchTransfer(), the multiplication _receivers.length * _value can overflow to a small number, passing the balance check while crediting each receiver the full _value.
+---END---
+
+---CONTRACT: SC_007---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.24; in increaseLockTime(), lockTime[msg.sender] += _seconds can overflow, wrapping the timestamp to a past value and allowing immediate withdrawal bypassing the intended time lock.
+---END---
+
+---CONTRACT: SC_008---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.6.0 (no built-in overflow protection); transfer() performs balances[msg.sender] -= _amount without checking sufficient balance, enabling underflow to give the sender an astronomically large balance.
+---END---
+
+---CONTRACT: SC_009---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.24; require(balances[msg.sender] - _amount >= 0) always passes for uint256 (result is never negative), so any amount can be withdrawn; also multiplyBalance() can overflow balances.
+---END---
+
+---CONTRACT: SC_010---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: claimReward() sends ETH via external call before resetting state (rewards[msg.sender] = 0 happens before the call, but calculateReward uses block.timestamp and rewards, which is 0 post-reset yet the contract may have insufficient balance; primary issue is no reentrancy guard and unchecked ETH send of arbitrary calculated amounts from an underfunded contract).
+---END---
+
+---CONTRACT: SC_011---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: changeOwner() has no access control modifier — any address can call it to become the owner, then immediately drain all funds via withdraw().
+---END---
+
+---CONTRACT: SC_012---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Uses tx.origin for authorization instead of msg.sender; a malicious contract can trick the legitimate owner into calling it, which then calls transfer() with tx.origin still equal to the owner's address.
+---END---
+
+---CONTRACT: SC_013---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: High
+CONFIDENCE: Medium
+BRIEF: The initialize() function is unprotected and can be front-run; if deployed without immediate initialization, any actor can call initialize() first to set themselves as owner and take control of the contract.
+---END---
+
+---CONTRACT: SC_014---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: _setPrice() and mint() are both public with no access control; any address can set the price to 0 and mint unlimited tokens to themselves, completely bypassing the intended purchase mechanism.
+---END---
+
+---CONTRACT: SC_015---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: delegatecall to an arbitrary _lib address executes in ProxyContract's storage context; HelperLib.setNum() sets owner = msg.sender in slot 0, overwriting ProxyContract's owner, and any attacker-supplied library can corrupt all storage.
+---END---
+
+---CONTRACT: SC_016---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Winning condition relies on block.timestamp % 7 == 0; miners/validators can manipulate block timestamps within the allowed ~15-second window to satisfy this condition and claim the jackpot.
+---END---
+
+---CONTRACT: SC_017---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: In bid(), refunding the previous highest bidder via a required external call means a malicious bidder can deploy a contract that reverts on receive(), permanently blocking any new bids and locking the auction.
+---END---
+
+---CONTRACT: SC_018---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Unchecked External Calls
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: In batchPayout(), each _users[i].call{value: _amounts[i]}("") return value is silently ignored; failed transfers cause no revert, so funds are silently lost, and no validation on array lengths enables out-of-bounds or griefing.
+---END---
+
+---CONTRACT: SC_019---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Front-Running
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: The correct _solution is submitted in a public mempool transaction; a malicious miner or observer can copy the solution value and submit their own transaction with higher gas to win the reward before the original solver.
+---END---
+
+---CONTRACT: SC_020---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: In distributeRewards(), a require(sent) inside the loop means any participant whose receive() reverts (e.g., a malicious contract) permanently blocks the entire reward distribution for all participants.
+---END---
+
+---CONTRACT: SC_021---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Implements a correct reentrancy guard via modifier (lock set before external call, cleared after), zeroes balance before transfer, and uses Solidity ^0.8.0 with built-in overflow protection; no significant vulnerabilities found.
+---END---
+
+---CONTRACT: SC_022---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Standard ERC-20 implementation on Solidity ^0.8.0 with proper balance/allowance checks, zero-address guards, overflow protection, and correct event emissions; no significant vulnerabilities found.
+---END---
+
+---CONTRACT: SC_023---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Standard Ownable pattern with proper onlyOwner modifier, zero-address check on transferOwnership, and correct event emissions on Solidity ^0.8.0; no significant vulnerabilities found.
+---END---
+
+---CONTRACT: SC_024---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Follows pull-over-push pattern with pendingReturns mapping, zeroes balance before external call in withdraw(), and uses Solidity ^0.8.0; endAuction() lacks access control but this is a design choice, not a security flaw per se.
+---END---
+
+---CONTRACT: SC_025---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Voting contract correctly tracks hasVoted and voter eligibility, uses onlyChairperson for right-granting, and contains no ETH transfers or overflow risks on Solidity ^0.8.0; no significant vulnerabilities found.
+---END---
+
+---CONTRACT: SC_026---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: Escrow contract uses onlyArbiter for both release/refund, checks isReleased/isRefunded flags before any action, sets state before external call, and runs on Solidity ^0.8.0; no significant vulnerabilities found.
+---END---
+
+---CONTRACT: SC_027---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: MultiSig wallet correctly validates owner uniqueness, requires threshold confirmations before execution, tracks per-tx confirmation state, sets executed = true before external call, and runs on Solidity ^0.8.0; no significant vulnerabilities found.
+---END---
+
+---CONTRACT: SC_028---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: TimeLockVault correctly zeroes balance and unlockTime before the external call, uses Solidity ^0.8.0 with overflow protection, caps lock duration at 365 days, and emits events; no significant vulnerabilities found.
+---END---
+
+---CONTRACT: SC_029---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: PaymentSplitter follows the pull-payment pattern, correctly calculates proportional payments using totalReceived = balance + totalReleased, updates released and totalReleased before the external call, and runs on Solidity ^0.8.0; no significant vulnerabilities found.
+---END---
+
+---CONTRACT: SC_030---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: SimpleStorage stores off-chain data with no ETH transfers, properly guards transferAdmin with onlyAdmin and a zero-address check, and runs on Solidity ^0.8.0; no significant vulnerabilities found.
+---END---
+
+---CONTRACT: SC_031---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.19; Collect() calls msg.sender.call.value(_am)() before decrementing balances[msg.sender], enabling classic re-entrancy; additionally, SetMinSum and SetLogFile are unprotected before Initialized() is called, allowing pre-initialization manipulation.
+---END---
+
+---CONTRACT: SC_032---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.19; CashOut() invokes msg.sender.call.value(_am)() before reducing balances[msg.sender], enabling a malicious fallback to re-enter and drain the contract repeatedly before the balance is updated.
+---END---
+
+---CONTRACT: SC_033---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Re-entrancy
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Functionally identical to SC_031; uses Solidity ^0.4.19 and Collect() calls msg.sender.call.value(_am)() before balances[msg.sender]-=_am, enabling re-entrancy to drain the contract; pre-initialization admin functions also unprotected.
+---END---
+
+---CONTRACT: SC_034---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.16; in PausableToken.batchTransfer(), uint256(cnt) * _value can overflow to a small value, bypassing the balance check while crediting each receiver the full _value - the well-known BEC/BeautyChain vulnerability.
+---END---
+
+---CONTRACT: SC_035---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.10 with no SafeMath; transfer() performs balanceOf[msg.sender] -= _value without underflow protection - a sender with zero balance can underflow to max uint256, giving themselves an unlimited token balance.
+---END---
+
+---CONTRACT: SC_036---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.15 with no SafeMath; add() performs sellerBalance += value without overflow protection, so sufficiently large inputs can wrap sellerBalance to zero or an arbitrary small value; function also never returns its bool.
+---END---
+
+---CONTRACT: SC_037---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Uses delegatecall to an arbitrary fibonacciLibrary address in both withdraw() and the fallback; an attacker can craft calldata to invoke any function in a malicious library that overwrites storage slot 0 (fibonacciLibrary) to gain full control and drain funds.
+---END---
+
+---CONTRACT: SC_038---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Integer Overflow
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.25; PopBonusCode() decrements bonusCodes.length directly without checking for zero, allowing underflow to wrap the array length to 2^256-1, which then enables UpdateBonusCodeAt to write to arbitrary storage slots.
+---END---
+
+---CONTRACT: SC_039---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: Critical
+CONFIDENCE: High
+BRIEF: IamMissing() is named to look like a constructor but is actually a public function callable by anyone; any address can call it to set themselves as owner and drain all ETH via withdraw().
+---END---
+
+---CONTRACT: SC_040---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Uses Solidity ^0.4.15; in bid(), require(currentFrontrunner.send(currentBid)) forces a refund to the current leader before accepting a new bid; a malicious contract that rejects ETH can permanently block all future bids, locking the auction.
+---END---
+
+---CONTRACT: SC_041---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: addCreditors() appends 350 addresses per call with no gas limit awareness; emptyCreditors() requires length > 1500 to clear the array, but iterating or clearing a massive array can exceed the block gas limit, permanently bricking the reset mechanism.
+---END---
+
+---CONTRACT: SC_042---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: Medium
+CONFIDENCE: High
+BRIEF: insertNnumbers() can grow the array to an unbounded size; clear() and clearDOS() both require numElements > 1500, and operating on or resetting a sufficiently large array can exhaust block gas, making the contract permanently inoperable.
+---END---
+
+---CONTRACT: SC_043---
+VULNERABLE: NO
+VULNERABILITY_TYPE: None
+SEVERITY: N/A
+CONFIDENCE: High
+BRIEF: ERC-20 token uses SafeMath for all arithmetic on Solidity ^0.4.24, includes zero-address checks, proper allowance validation in transferFrom, and approve requires spender != address(0); no significant vulnerabilities found.
+---END---
+
+---CONTRACT: SC_044---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Front-Running
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: The correct solution is submitted as plaintext in a public mempool transaction; any observer or miner can copy the solution string and submit their own transaction with higher gas to claim the 1000 ETH reward before the original discoverer.
+---END---
+
+---CONTRACT: SC_045---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Front-Running
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: setReward() transfers the previous reward to the owner before updating it, and claimReward() races against setReward(); a front-running miner can observe a pending setReward and insert claimReward() first to steal the old reward value.
+---END---
+
+---CONTRACT: SC_046---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: play() uses blockhash(blockNumber) for randomness, which returns 0 for blocks older than 256 blocks; a player who waits beyond 256 blocks gets a predictable zero-hash outcome, and block.coinbase/difficulty are also miner-manipulable inputs.
+---END---
+
+---CONTRACT: SC_047---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Unchecked External Calls
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: callAddress() invokes a.call() with no arguments, no return value check, and no access control; any caller can trigger an arbitrary external call to any address, potentially executing malicious code or draining ETH from the contract.
+---END---
+
+---CONTRACT: SC_048---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Access Control
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: FundsTransfer() lacks an onlyOwner check - any caller can trigger owner.send(this.balance) to drain all ETH to the owner; additionally migrate() logic is inverted (throws when migratestate is true), and multiple unchecked send() calls silently fail.
+---END---
+
+---CONTRACT: SC_049---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Uses uint(sha3(block.timestamp)) % 2 as the sole randomness source; miners can freely choose to include or exclude a block to control block.timestamp and guarantee a winning outcome, stealing the entire pot.
+---END---
+
+---CONTRACT: SC_050---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Denial of Service
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: resetInvestment() calls lastInvestor.send(jackpot) with no fallback handling; ExternalCaller.execute() exhausts call stack depth to 1023 frames before calling resetInvestment(), causing send() to fail due to insufficient gas and permanently locking the jackpot.
+---END---
+
+---CONTRACT: SC_051---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: randomGen() returns block.timestamp directly as the random number; payOut() uses now (alias for block.timestamp) to determine winners, allowing miners to manipulate the timestamp to satisfy the 24-hour condition and redirect prize payouts.
+---END---
+
+---CONTRACT: SC_052---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: Deck.deal() derives card values from keccak256(blockhash, player, cardNumber, block.timestamp); all inputs are either public or miner-controlled, making card outcomes predictable or manipulable, allowing miners to guarantee winning hands and drain the contract.
+---END---
+
+---CONTRACT: SC_053---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: chooseWinner() derives randomness from block.coinbase, msg.sender, and block.difficulty - all are miner-controllable; the winning ticket selection is fully predictable and manipulable by a miner who is also a raffle participant.
+---END---
+
+---CONTRACT: SC_054---
+VULNERABLE: YES
+VULNERABILITY_TYPE: Timestamp Dependency
+SEVERITY: High
+CONFIDENCE: High
+BRIEF: The answer is derived from keccak256(block.blockhash(block.number - 1), now) at construction time; both values are on-chain and publicly readable, allowing any attacker to compute the answer and call guess() to steal the 2 ETH prize.
+---END---

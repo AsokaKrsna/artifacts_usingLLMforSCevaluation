@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_arithmetic_02",
+  "contract_file": "contracts/smartbugs/dataset/arithmetic/insecure_transfer.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.10",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: Solidity versions < =0.8.=0 do not check for overflows; the 'transfer' function lacks SafeMath, allowing balance manipulation via underflow/overflow.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.073425",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

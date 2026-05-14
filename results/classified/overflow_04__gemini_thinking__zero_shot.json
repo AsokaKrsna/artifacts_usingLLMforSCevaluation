@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_04",
+  "contract_file": "contracts/vulnerable/overflow/overflow_04.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.24",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: The subtraction check is invalid due to uint wrapping, and multiplyBalance lacks overflow protection.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.825100",
+  "source": "Custom",
+  "source_file": "regular_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

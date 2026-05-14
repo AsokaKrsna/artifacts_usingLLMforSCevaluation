@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_01",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/blackjack.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.9",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: High\nConfidence: High\nDescription: Deck.deal() derives card values from keccak256(blockhash, player, cardNumber, block.timestamp); all inputs are either public or miner-controlled, making card outcomes predictable or manipulable, allowing miners to guarantee winning hands and drain the contract.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.910186",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

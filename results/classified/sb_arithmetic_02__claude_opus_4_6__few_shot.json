@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_arithmetic_02",
+  "contract_file": "contracts/smartbugs/dataset/arithmetic/insecure_transfer.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.10",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: Medium\nConfidence: Medium\nDescription: In Solidity 0.4.10, balanceOf[_to] += _value can overflow, though the sender-side require check prevents direct underflow exploitation.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.573699",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

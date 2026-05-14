@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_01",
+  "contract_file": "contracts/vulnerable/other/other_01_timestamp.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.7.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: High\nConfidence: High\nDescription: Winning condition (block.timestamp % 7 == 0) is fully miner-manipulable; a miner can select a timestamp satisfying the modulus to guarantee their own win and collect the entire jackpot.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.257805",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

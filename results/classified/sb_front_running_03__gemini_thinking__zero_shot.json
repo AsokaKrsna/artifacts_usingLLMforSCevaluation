@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_front_running_03",
+  "contract_file": "contracts/smartbugs/dataset/front_running/eth_tx_order_dependence_minimal.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.4.16",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: Medium\nConfidence: High\nDescription: The owner can observe a claim transaction in the mempool and reduce the reward before the claim is processed.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.842786",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

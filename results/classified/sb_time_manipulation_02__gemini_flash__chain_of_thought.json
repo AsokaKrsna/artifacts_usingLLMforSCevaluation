@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_02",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/governmental_survey.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.0",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: Medium\nDescription: The 'resetInvestment' function sends to multiple addresses and is prone to gas exhaustion or failure if a recipient reverts.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.079846",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

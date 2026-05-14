@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_05",
+  "contract_file": "contracts/vulnerable/other/other_05_gasdos.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "DoS (Unbounded Loop)",
+  "solidity_version": "0.8.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: High\nDescription: distributeRewards requires every transfer to succeed; one malicious or non-payable participant can cause the entire distribution loop to revert, locking all funds.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.607559",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

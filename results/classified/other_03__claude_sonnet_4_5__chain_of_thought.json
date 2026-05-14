@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_03",
+  "contract_file": "contracts/vulnerable/other/other_03_unchecked.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.6.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: Medium\nConfidence: High\nDescription: In withdrawAll(), msg.sender.send(bal) return value is not checked, silently failing and potentially losing funds; in batchPayout(), all low-level calls are completely unchecked, allowing silent ETH loss for any failed transfer.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.258601",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_denial_of_service_01",
+  "contract_file": "contracts/smartbugs/dataset/denial_of_service/auction.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.4.15",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: High\nDescription: bid() sends ETH back to the previous frontrunner via require(currentFrontrunner.send(currentBid)) inline; if the previous frontrunner is a contract that reverts on receive or consumes all gas, the entire bid() call fails permanently, blocking future bids.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.270145",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

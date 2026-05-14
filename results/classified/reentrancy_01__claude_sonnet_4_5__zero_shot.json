@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_01",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_01.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.24",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Critical\nConfidence: High\nDescription: Balance is decremented after the external call, allowing a malicious contract to repeatedly drain funds before the balance update executes.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.967990",
+  "source": "Custom",
+  "source_file": "regular_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

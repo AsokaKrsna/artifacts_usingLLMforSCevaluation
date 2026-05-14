@@ -1,0 +1,17 @@
+{
+  "contract_id": "clean_02",
+  "contract_file": "contracts/clean/clean_02_token.sol",
+  "ground_truth_vulnerable": false,
+  "ground_truth_vuln_type": "None",
+  "solidity_version": "0.8.0",
+  "model_key": "groq_llama8b",
+  "model_name": "Llama 3.1 8B",
+  "model_tier": "Open-Source Small",
+  "prompt_strategy": "few_shot",
+  "response": "Analysis: VULNERABILITIES DETECTED\n\n1. Vulnerability Type: Access Control\n2. Severity: Critical\n3. Location: constructor() function (line 17)\n4. Description of the issue: The constructor function does not have any access modifier (e.g., onlyOwner) restricting who can call it. Anyone can deploy the contract and take ownership.\n5. Potential impact: Complete loss of contract control.\n\n1. Vulnerability Type: Access Control\n2. Severity: Critical\n3. Location: transfer() function (line 34)\n4. Description of the issue: The transfer() function does not have any access modifier (e.g., onlyOwner) restricting who can call it. Anyone can transfer tokens.\n5. Potential impact: Unauthorized token transfers.\n\n1. Vulnerability Type: Access Control\n2. Severity: Critical\n3. Location: approve() function (line 43)\n4. Description of the issue: The approve() function does not have any access modifier (e.g., onlyOwner) restricting who can call it. Anyone can approve a spender.\n5. Potential impact: Unauthorized approvals.\n\n1. Vulnerability Type: Access Control\n2. Severity: Critical\n3. Location: transferFrom() function (line 54)\n4. Description of the issue: The transferFrom() function does not have any access modifier (e.g., onlyOwner) restricting who can call it. Anyone can transfer tokens on behalf of another user.\n5. Potential impact: Unauthorized token transfers.\n\n1. Vulnerability Type: Re-entrancy\n2. Severity: Critical\n3. Location: transfer() function (line 34)\n4. Description of the issue: The transfer() function updates the balance before checking if the transfer was successful. This could lead to re-entrancy attacks.\n5. Potential impact: Complete drainage of contract funds.\n\n1. Vulnerability Type: Re-entrancy\n2. Severity: Critical\n3. Location: transferFrom() function (line 54)\n4. Description of the issue: The transferFrom() function updates the balance before checking if the transfer was successful. This could lead to re-entrancy attacks.\n5. Potential impact: Complete drainage of contract funds.\n\n1. Vulnerability Type: Re-entrancy\n2. Severity: Critical\n3. Location: approve() function (line 43)\n4. Description of the issue: The approve() function updates the allowance before checking if the approval was successful. This could lead to re-entrancy attacks.\n5. Potential impact: Unauthorized approvals.\n\nTo fix these vulnerabilities, you should add access modifiers (e.g., onlyOwner) to restrict who can call these functions. Additionally, you should update the functions to follow the checks-effects-interactions pattern to prevent re-entrancy attacks.",
+  "error": null,
+  "timestamp": "2026-04-15T23:29:41.374096",
+  "source": "Custom",
+  "model_says_vulnerable": true,
+  "classification": "FP"
+}

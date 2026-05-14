@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_01",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.24",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: High\nConfidence: High\nDescription: donateToWhale and loseWager use unchecked call.value() to the whale address, and tx.origin authentication can be bypassed via intermediary contracts.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.960697",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

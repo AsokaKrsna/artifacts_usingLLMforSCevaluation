@@ -1,0 +1,22 @@
+{
+  "contract_id": "clean_07",
+  "contract_file": "contracts/clean/clean_07_multisig.sol",
+  "ground_truth_vulnerable": false,
+  "ground_truth_vuln_type": "None",
+  "solidity_version": "0.8.0",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "NO VULNERABILITIES DETECTED - This contract appears secure.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.773108",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": false,
+  "parsed_vuln_type": "None",
+  "parsed_severity": "N/A",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": false,
+  "classification": "TN"
+}

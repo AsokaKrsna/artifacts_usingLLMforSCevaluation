@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_02",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.10",
+  "model_key": "grok_expert",
+  "model_name": "Grok Expert",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: Medium\nConfidence: High\nDescription: callAddress executes unchecked low-level call to arbitrary address with no return check.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.542459",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_grokv4.2_expert.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

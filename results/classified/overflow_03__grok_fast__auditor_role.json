@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_03",
+  "contract_file": "contracts/vulnerable/overflow/overflow_03.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Underflow",
+  "solidity_version": "0.6.0",
+  "model_key": "grok_fast",
+  "model_name": "Grok Fast",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: No SafeMath; underflow in transfer when _amount exceeds balance (Solidity <0.8).",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.789911",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_grok4.2_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

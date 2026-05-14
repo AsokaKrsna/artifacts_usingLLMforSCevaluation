@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_02",
+  "contract_file": "contracts/vulnerable/overflow/overflow_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.4.24",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: The increaseLockTime function lacks overflow checks, enabling users to wrap the lockTime to zero and withdraw funds early.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.111760",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

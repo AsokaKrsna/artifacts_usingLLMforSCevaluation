@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_05",
+  "contract_file": "contracts/vulnerable/other/other_05_gasdos.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "DoS (Unbounded Loop)",
+  "solidity_version": "0.8.0",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: High\nDescription: An unbounded loop combined with a require statement on external calls allows a single malicious participant to permanently block reward distribution for all users.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.768767",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

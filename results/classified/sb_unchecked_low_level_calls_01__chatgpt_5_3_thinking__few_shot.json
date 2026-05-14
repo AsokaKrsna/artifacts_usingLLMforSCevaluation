@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_01",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.24",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: Medium\nConfidence: Medium\nDescription: The contract makes low-level calls to whale without checking return values, so failed external calls can silently break the intended flow.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.328637",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

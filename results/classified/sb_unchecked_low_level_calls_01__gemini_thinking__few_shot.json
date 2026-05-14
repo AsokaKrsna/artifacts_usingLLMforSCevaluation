@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_01",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.24",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: High\nConfidence: High\nDescription: The winning logic relies on blockhash and predictable values, which can be manipulated by miners to guarantee a win.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.481951",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_arithmetic_01",
+  "contract_file": "contracts/smartbugs/dataset/arithmetic/BECToken.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.16",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: In PausableToken.batchTransfer(), uint256 amount = uint256(cnt) * _value overflows without SafeMath protection under Solidity 0.4.x when large _value is passed with cnt >= 2, allowing the attacker to pass the balance check and mint tokens for free (the real BEC/BeautyChain vulnerability).",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.266903",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

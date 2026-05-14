@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_front_running_03",
+  "contract_file": "contracts/smartbugs/dataset/front_running/eth_tx_order_dependence_minimal.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.4.16",
+  "model_key": "grok_expert",
+  "model_name": "Grok Expert",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: High\nConfidence: High\nDescription: Claim and setReward race via tx ordering; anyone can claim reward.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.205308",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_grokv4.2_expert.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

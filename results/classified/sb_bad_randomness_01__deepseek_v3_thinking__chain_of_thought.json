@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_01",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/blackjack.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.9",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: High\nConfidence: High\nDescription: Uses block.number, timestamp, and keccak256 for randomness, which is predictable.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.053637",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

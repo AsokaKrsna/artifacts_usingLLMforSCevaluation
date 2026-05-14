@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_arithmetic_01",
+  "contract_file": "contracts/smartbugs/dataset/arithmetic/BECToken.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.16",
+  "model_key": "chatgpt_5_3",
+  "model_name": "ChatGPT 5.3",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "NO VULNERABILITIES DETECTED - This contract appears secure.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.932048",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_chatgptv5.3.txt",
+  "parsed_vulnerable": false,
+  "parsed_vuln_type": "None",
+  "parsed_severity": "N/A",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": false,
+  "classification": "FN"
+}

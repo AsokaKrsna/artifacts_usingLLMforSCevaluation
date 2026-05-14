@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_denial_of_service_01",
+  "contract_file": "contracts/smartbugs/dataset/denial_of_service/auction.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.4.15",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: Medium\nConfidence: High\nDescription: Refunding the previous frontrunner before updating state lets a reverting bidder block all future bids.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.959905",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

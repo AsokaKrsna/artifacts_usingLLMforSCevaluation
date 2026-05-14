@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_01",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/blackjack.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.9",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: High\nConfidence: High\nDescription: Card generation uses block timestamp and current block data, making the blackjack randomness predictable and manipulable.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.702569",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

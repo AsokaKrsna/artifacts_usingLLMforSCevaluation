@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_reentrancy_03",
+  "contract_file": "contracts/smartbugs/dataset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.19",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Critical\nConfidence: High\nDescription: Identical to SC_031; Collect function vulnerable to re-entrancy.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.649780",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

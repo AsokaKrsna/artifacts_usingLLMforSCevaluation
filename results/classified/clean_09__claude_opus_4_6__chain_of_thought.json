@@ -1,0 +1,22 @@
+{
+  "contract_id": "clean_09",
+  "contract_file": "contracts/clean/clean_09_splitter.sol",
+  "ground_truth_vulnerable": false,
+  "ground_truth_vuln_type": "None",
+  "solidity_version": "0.8.0",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: High\nConfidence: Medium\nDescription: release() updates state after external call; a malicious payee contract could re-enter to claim excess payment.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.237947",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "High",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "FP"
+}

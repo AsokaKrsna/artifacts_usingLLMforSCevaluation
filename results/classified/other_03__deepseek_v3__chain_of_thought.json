@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_03",
+  "contract_file": "contracts/vulnerable/other/other_03_unchecked.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.6.0",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: Medium\nDescription: send() may fail silently, but main risk is batchPayout loops without gas limit causing DoS.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.005919",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_02",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/governmental_survey.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.0",
+  "model_key": "grok_expert",
+  "model_name": "Grok Expert",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: High\nDescription: resetInvestment depends on block.timestamp + ONE_MINUTE; miner can slightly adjust timing to control payout window.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.839860",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_grokv4.2_expert.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

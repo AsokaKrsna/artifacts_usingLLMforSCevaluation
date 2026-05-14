@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_01",
+  "contract_file": "contracts/vulnerable/overflow/overflow_01.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.4.24",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: Medium\nDescription: batchTransfer can overflow the multiplication used for the debit amount, letting the sender bypass the balance check and corrupt token balances.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.674167",
+  "source": "Custom",
+  "source_file": "regular_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

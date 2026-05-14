@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_02",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/governmental_survey.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.0",
+  "model_key": "chatgpt_5_3",
+  "model_name": "ChatGPT 5.3",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: High\nDescription: Logic depends on block.timestamp which can be influenced by miners.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.667442",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_chatgptv5.3.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

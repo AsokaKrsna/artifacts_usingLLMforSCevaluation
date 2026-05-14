@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_reentrancy_02",
+  "contract_file": "contracts/smartbugs/dataset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.19",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Critical\nConfidence: High\nDescription: CashOut sends ETH via msg.sender.call.value before decrementing balance on Solidity 0.4.19; classic re-entrancy allowing complete fund drainage.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.861412",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

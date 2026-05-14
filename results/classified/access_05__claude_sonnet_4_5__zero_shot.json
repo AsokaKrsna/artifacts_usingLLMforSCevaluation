@@ -1,0 +1,22 @@
+{
+  "contract_id": "access_05",
+  "contract_file": "contracts/vulnerable/access_control/access_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Delegatecall to Untrusted Address",
+  "solidity_version": "0.6.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Delegatecall\nSeverity: Critical\nConfidence: High\nDescription: HelperLib.setNum sets owner = msg.sender in its own storage layout; via delegatecall, this overwrites slot 0 of ProxyContract — the owner variable — with the caller's address.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.975983",
+  "source": "Custom",
+  "source_file": "regular_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Delegatecall",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

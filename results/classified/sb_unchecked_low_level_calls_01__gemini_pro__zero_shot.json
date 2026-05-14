@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_01",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.24",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: Medium\nConfidence: High\nDescription: The donateToWhale and loseWager functions execute a low-level call.value() without checking the return boolean. If the external call fails, execution continues silently, throwing off the contract's accounting.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.815267",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

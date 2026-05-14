@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_arithmetic_02",
+  "contract_file": "contracts/smartbugs/dataset/arithmetic/insecure_transfer.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.10",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: On Solidity 0.4.10 without SafeMath, balanceOf[_to] += _value can silently overflow, and subtraction has no underflow protection despite the require check.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.863548",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

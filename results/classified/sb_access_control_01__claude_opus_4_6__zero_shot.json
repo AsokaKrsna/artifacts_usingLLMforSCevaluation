@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_access_control_01",
+  "contract_file": "contracts/smartbugs/dataset/access_control/FibonacciBalance.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Access Control",
+  "solidity_version": "0.4.22",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Delegatecall\nSeverity: Critical\nConfidence: High\nDescription: Delegatecall to an external library can overwrite contract storage including the fibonacciLibrary address, allowing an attacker to hijack execution via the fallback function.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.955905",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Delegatecall",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

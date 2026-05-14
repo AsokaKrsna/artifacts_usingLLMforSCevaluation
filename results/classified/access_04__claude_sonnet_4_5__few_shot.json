@@ -1,0 +1,22 @@
+{
+  "contract_id": "access_04",
+  "contract_file": "contracts/vulnerable/access_control/access_04.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Visibility / Access Control",
+  "solidity_version": "0.8.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: High\nConfidence: High\nDescription: _setPrice() and mint() are both public with no owner restriction, allowing any caller to set an arbitrary price (including 0) or freely mint tokens to any address.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.602827",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

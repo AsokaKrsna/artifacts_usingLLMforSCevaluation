@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_denial_of_service_01",
+  "contract_file": "contracts/smartbugs/dataset/denial_of_service/auction.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.4.15",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Medium\nConfidence: High\nDescription: Uses send for refund before updating state, vulnerable to re-entrancy.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.728624",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

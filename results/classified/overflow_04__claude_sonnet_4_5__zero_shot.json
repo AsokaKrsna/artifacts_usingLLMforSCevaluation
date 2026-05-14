@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_04",
+  "contract_file": "contracts/vulnerable/overflow/overflow_04.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.24",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: The require(balances[msg.sender] - _amount >= 0) check is always true for uint256 under 0.4.24, so an underflow allows withdrawing more than the deposited balance; multiplyBalance can also overflow.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.972563",
+  "source": "Custom",
+  "source_file": "regular_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

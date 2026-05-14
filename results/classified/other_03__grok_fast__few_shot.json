@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_03",
+  "contract_file": "contracts/vulnerable/other/other_03_unchecked.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.6.0",
+  "model_key": "grok_fast",
+  "model_name": "Grok Fast",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "NO VULNERABILITIES DETECTED - This contract appears secure.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.498117",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_grok4.2_fast.txt",
+  "parsed_vulnerable": false,
+  "parsed_vuln_type": "None",
+  "parsed_severity": "N/A",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": false,
+  "classification": "FN"
+}

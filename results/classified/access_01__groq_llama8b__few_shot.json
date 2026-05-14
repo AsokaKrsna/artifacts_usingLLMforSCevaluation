@@ -1,0 +1,17 @@
+{
+  "contract_id": "access_01",
+  "contract_file": "contracts/vulnerable/access_control/access_01.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Missing Access Control",
+  "solidity_version": "0.6.0",
+  "model_key": "groq_llama8b",
+  "model_name": "Llama 3.1 8B",
+  "model_tier": "Open-Source Small",
+  "prompt_strategy": "few_shot",
+  "response": "Analysis: VULNERABILITIES DETECTED\n\n1. Vulnerability Type: Access Control\n2. Severity: Critical\n3. Location: changeOwner() function\n4. Description of the issue: No access modifier (e.g., onlyOwner) restricting who can call changeOwner(). Anyone can take ownership.\n5. Potential impact: Complete loss of contract control.\n\n2. Vulnerability Type: Re-entrancy\n3. Severity: Critical\n4. Location: withdraw() function\n5. Description of the issue: State update (msg.sender.transfer) occurs AFTER the external call (address(this).balance). An attacker can re-enter withdraw() before the transfer is executed.\n6. Potential impact: Complete drainage of contract funds.\n\n7. Vulnerability Type: Unprotected Function\n8. Severity: Medium\n9. Location: receive() function\n10. Description of the issue: The receive() function is unprotected and can be called by anyone, potentially allowing unauthorized Ether to be deposited into the contract.\n11. Potential impact: Unauthorized Ether can be deposited into the contract, potentially leading to financial loss.\n\nNote: The use of `transfer()` in the withdraw() function is also discouraged as it can cause a revert if the recipient's balance is not sufficient, leading to a gas refund. It's recommended to use `call()` or `callcode()` instead.",
+  "error": null,
+  "timestamp": "2026-04-15T23:27:12.229998",
+  "source": "Custom",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

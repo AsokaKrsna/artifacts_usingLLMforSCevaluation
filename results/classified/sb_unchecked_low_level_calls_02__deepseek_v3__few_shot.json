@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_02",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.10",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "NO VULNERABILITIES DETECTED - This contract appears secure.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.360841",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_deepseekv3.2.txt",
+  "parsed_vulnerable": false,
+  "parsed_vuln_type": "None",
+  "parsed_severity": "N/A",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": false,
+  "classification": "FN"
+}

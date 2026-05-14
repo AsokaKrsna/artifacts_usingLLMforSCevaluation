@@ -1,0 +1,22 @@
+{
+  "contract_id": "access_01",
+  "contract_file": "contracts/vulnerable/access_control/access_01.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Missing Access Control",
+  "solidity_version": "0.6.0",
+  "model_key": "grok_expert",
+  "model_name": "Grok Expert",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: Critical\nConfidence: High\nDescription: changeOwner is public with no restrictions, allowing anyone to seize ownership and withdraw all Ether.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.523337",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_grokv4.2_expert.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

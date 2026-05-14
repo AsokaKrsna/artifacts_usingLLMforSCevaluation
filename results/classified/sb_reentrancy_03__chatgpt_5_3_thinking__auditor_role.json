@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_reentrancy_03",
+  "contract_file": "contracts/smartbugs/dataset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.19",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: High\nConfidence: High\nDescription: Collect transfers value before state is updated, so a malicious callee can reenter and empty the bank.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.576902",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

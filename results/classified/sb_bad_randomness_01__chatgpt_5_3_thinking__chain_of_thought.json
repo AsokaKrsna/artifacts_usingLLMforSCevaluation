@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_01",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/blackjack.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.9",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: High\nDescription: Card dealing uses block-based pseudo-randomness with timestamp inputs, so outcomes are predictable and manipulable.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.990599",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

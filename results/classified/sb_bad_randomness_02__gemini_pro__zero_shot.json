@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_02",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/etheraffle.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.16",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: High\nDescription: The chooseWinner function uses winningAddress.transfer(prize). If the winner is a smart contract without a payable fallback, the transfer reverts, permanently locking the system and preventing further raffles.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.818580",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

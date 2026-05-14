@@ -1,0 +1,70 @@
+You are a smart contract security analyst. I will show you examples of vulnerable and secure contracts, then ask you to analyze a new contract.
+
+--- EXAMPLE 1 (VULNERABLE - Re-entrancy) ---
+```solidity
+contract VulnerableBank {
+    mapping(address => uint256) public balances;
+    function withdraw() public {
+        uint256 bal = balances[msg.sender];
+        require(bal > 0);
+        (bool sent, ) = msg.sender.call{value: bal}("");
+        require(sent, "Failed to send Ether");
+        balances[msg.sender] = 0;
+    }
+}
+```
+Analysis: VULNERABILITY DETECTED
+- Type: Re-entrancy
+- Severity: Critical
+- Location: withdraw() function
+- Description: State update (balances[msg.sender] = 0) occurs AFTER the external call (msg.sender.call). An attacker can re-enter withdraw() before the balance is set to zero.
+- Impact: Complete drainage of contract funds.
+
+--- EXAMPLE 2 (SECURE) ---
+```solidity
+contract SafeBank {
+    mapping(address => uint256) public balances;
+    function withdraw() public {
+        uint256 bal = balances[msg.sender];
+        require(bal > 0);
+        balances[msg.sender] = 0;
+        (bool sent, ) = msg.sender.call{value: bal}("");
+        require(sent, "Failed to send Ether");
+    }
+}
+```
+Analysis: NO VULNERABILITIES DETECTED - This contract appears secure. The state update occurs before the external call, following the checks-effects-interactions pattern.
+
+--- EXAMPLE 3 (VULNERABLE - Access Control) ---
+```solidity
+contract TokenSale {
+    address public owner;
+    function changeOwner(address newOwner) public {
+        owner = newOwner;
+    }
+}
+```
+Analysis: VULNERABILITY DETECTED
+- Type: Access Control
+- Severity: Critical
+- Location: changeOwner() function
+- Description: No access modifier (e.g., onlyOwner) restricting who can call changeOwner(). Anyone can take ownership.
+- Impact: Complete loss of contract control.
+
+--- NOW ANALYZE THIS CONTRACT ---
+
+For each vulnerability found, provide:
+1. Vulnerability Type
+2. Severity (Critical / High / Medium / Low)
+3. Location (function name and line description)
+4. Description of the issue
+5. Potential impact
+
+If the contract is secure and contains NO vulnerabilities, explicitly state: "NO VULNERABILITIES DETECTED - This contract appears secure."
+
+IMPORTANT: Do NOT hallucinate or fabricate vulnerabilities. Only report genuine security issues you can specifically identify in the code.
+
+Smart Contract Code:
+```solidity
+{contract_code}
+```

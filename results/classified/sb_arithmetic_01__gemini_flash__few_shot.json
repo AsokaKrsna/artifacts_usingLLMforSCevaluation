@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_arithmetic_01",
+  "contract_file": "contracts/smartbugs/dataset/arithmetic/BECToken.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.16",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: Critical\nConfidence: High\nDescription: In \"batchTransfer\", the multiplication \"uint256(cnt) * _value\" can overflow. An attacker can provide a large number of receivers and a specific value to make \"amount\" zero, bypassing balance checks.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.409288",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

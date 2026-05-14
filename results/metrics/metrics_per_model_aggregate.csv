@@ -1,0 +1,15 @@
+model_key,model_name,avg_precision,avg_recall,avg_f1,avg_accuracy,avg_basilisk
+groq_llama4_scout,Llama 4 Scout 17B,0.8131,0.9887,0.8923,0.8055,1.0
+gemini_thinking,Gemini Thinking,1.0,0.9432,0.9704,0.9537,0.0
+gemini_flash,Gemini Flash,1.0,0.9261,0.9615,0.9398,0.0
+grok_fast,Grok Fast,0.9857,0.7613,0.8586,0.7963,0.05
+chatgpt_5_3,ChatGPT 5.3,1.0,0.9545,0.9767,0.963,0.0
+gemini_pro,Gemini Pro,1.0,0.9602,0.9797,0.9676,0.0
+claude_opus_4_6,Claude Opus 4.6 Thinking,0.9886,0.9716,0.98,0.9676,0.05
+deepseek_v3,DeepSeek v3.2,0.9685,0.8637,0.9122,0.8658,0.125
+groq_llama8b,Llama 3.1 8B,0.8113,0.9943,0.8935,0.8075,1.0
+groq_qwen3_32b,Qwen3 32B,0.8095,1.0,0.8947,0.8095,1.0
+chatgpt_5_3_thinking,ChatGPT 5.3 Thinking,0.9649,0.7841,0.8641,0.8009,0.125
+claude_sonnet_4_5,Claude Sonnet 4.5 Thinking,1.0,0.9602,0.9796,0.9676,0.0
+deepseek_v3_thinking,DeepSeek v3.2 Thinking,1.0,0.8637,0.9261,0.8889,0.0
+grok_expert,Grok Expert,0.9877,0.8921,0.9374,0.9028,0.05

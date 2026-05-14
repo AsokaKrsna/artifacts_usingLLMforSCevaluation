@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_03",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.11",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: High\nConfidence: High\nDescription: Many functions lack proper access control; setSupply and setotherchainstotalsupply can be called multiple times.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.389872",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

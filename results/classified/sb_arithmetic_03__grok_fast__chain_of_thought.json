@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_arithmetic_03",
+  "contract_file": "contracts/smartbugs/dataset/arithmetic/integer_overflow_1.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.15",
+  "model_key": "grok_fast",
+  "model_name": "Grok Fast",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: Unchecked addition in add function in old Solidity version.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.162760",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_grok4.2_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_05",
+  "contract_file": "contracts/vulnerable/overflow/overflow_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.7.0",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: Medium\nDescription: Reward calculation depends on block.timestamp which miners can manipulate; additionally rewards mapping is never populated so claims are logically broken.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.554795",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

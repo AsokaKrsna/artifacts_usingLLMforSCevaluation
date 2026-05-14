@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_arithmetic_03",
+  "contract_file": "contracts/smartbugs/dataset/arithmetic/integer_overflow_1.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.15",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: Medium\nConfidence: High\nDescription: Uses Solidity ^0.4.15 with no SafeMath; add() performs sellerBalance += value without overflow protection, so sufficiently large inputs can wrap sellerBalance to zero or an arbitrary small value; function also never returns its bool.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.900632",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

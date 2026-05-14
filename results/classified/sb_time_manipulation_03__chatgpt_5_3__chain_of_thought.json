@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_03",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/lottopollo.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.0",
+  "model_key": "chatgpt_5_3",
+  "model_name": "ChatGPT 5.3",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: High\nDescription: Uses block.timestamp for randomness and payout conditions, making it manipulable.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.941059",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_chatgptv5.3.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_01",
+  "contract_file": "contracts/vulnerable/other/other_01_timestamp.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.7.0",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: High\nDescription: Winner determined by block.timestamp modulo, which miners can manipulate to win jackpot.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.375321",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

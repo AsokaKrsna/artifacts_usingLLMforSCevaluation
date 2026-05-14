@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_02",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/governmental_survey.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.0",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: High\nConfidence: Medium\nDescription: The resetInvestment function uses unchecked send calls, and the game logic can be disrupted if ether transfers fail.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.845968",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "High",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

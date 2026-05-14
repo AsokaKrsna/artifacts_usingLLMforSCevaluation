@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_04",
+  "contract_file": "contracts/vulnerable/overflow/overflow_04.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.24",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: Unsigned integer subtraction balances[msg.sender] - _amount will wrap around (underflow) rather than being negative, rendering the require check useless and allowing unauthorized withdrawals.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.800424",
+  "source": "Custom",
+  "source_file": "regular_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

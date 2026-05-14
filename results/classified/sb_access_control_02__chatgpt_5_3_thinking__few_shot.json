@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_access_control_02",
+  "contract_file": "contracts/smartbugs/dataset/access_control/arbitrary_location_write_simple.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Access Control",
+  "solidity_version": "0.4.25",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: Medium\nConfidence: High\nDescription: PopBonusCode() decrements the array length without checking for zero, so the length can underflow in old Solidity.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.325476",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

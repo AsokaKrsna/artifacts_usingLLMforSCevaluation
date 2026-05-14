@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_02",
+  "contract_file": "contracts/vulnerable/other/other_02_dos.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.8.0",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: High\nDescription: Failing to refund a previous bidder via call will revert the entire bid transaction, allowing a contract to block all future bids.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.465447",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

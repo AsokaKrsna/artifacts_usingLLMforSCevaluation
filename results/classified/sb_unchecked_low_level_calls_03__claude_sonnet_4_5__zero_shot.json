@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_03",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.11",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: High\nConfidence: High\nDescription: FundsTransfer has no access control (msg.sender != owner check is absent), meaning any address can drain the entire contract balance once funding is closed.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.998477",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

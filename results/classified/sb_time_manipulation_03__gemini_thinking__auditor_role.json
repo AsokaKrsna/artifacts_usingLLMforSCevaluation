@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_03",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/lottopollo.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.0",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: High\nDescription: The randomGen function relies solely on block.timestamp, allowing a miner or attacker to predict the random value and win the payout.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.784463",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

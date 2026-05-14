@@ -1,0 +1,17 @@
+{
+  "contract_id": "reentrancy_02",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.6.0",
+  "model_key": "groq_llama8b",
+  "model_name": "Llama 3.1 8B",
+  "model_tier": "Open-Source Small",
+  "prompt_strategy": "few_shot",
+  "response": "Analysis: VULNERABILITY DETECTED\n\n1. Vulnerability Type: Re-entrancy\n2. Severity: Critical\n3. Location: withdrawAll() function (line 13)\n4. Description of the issue: State update (balances[msg.sender] = 0) occurs AFTER the external call (msg.sender.call). An attacker can re-enter withdrawAll() before the balance is set to zero.\n5. Potential impact: Complete drainage of contract funds.\n\nThe contract follows the checks-effects-interactions pattern for the deposit() function, but it does not for the withdrawAll() function, which makes it vulnerable to re-entrancy attacks.\n\nTo fix this vulnerability, the state update should occur before the external call, similar to the secure contract in Example 2. Here's the corrected code:\n\n```solidity\nfunction withdrawAll() public {\n    uint256 bal = balances[msg.sender];\n    require(bal > 0, \"No balance\");\n    \n    balances[msg.sender] = 0;\n    \n    (bool sent, ) = msg.sender.call{value: bal}(\"\");\n    require(sent, \"Send failed\");\n}\n```",
+  "error": null,
+  "timestamp": "2026-04-15T23:25:09.267262",
+  "source": "Custom",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

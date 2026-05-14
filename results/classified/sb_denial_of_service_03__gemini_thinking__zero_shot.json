@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_denial_of_service_03",
+  "contract_file": "contracts/smartbugs/dataset/denial_of_service/dos_number.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.4.25",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: Medium\nConfidence: Medium\nDescription: The clearDOS function attempts to reallocate a large array in one step, which can fail due to gas limit exhaustion.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.841114",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

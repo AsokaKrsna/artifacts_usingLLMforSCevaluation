@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_02",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/governmental_survey.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.0",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: High\nConfidence: High\nDescription: The resetInvestment uses lastInvestor.send(jackpot) without verifying success. An attacker can force the call to fail (e.g., via call stack depth or out-of-gas), resetting the state while trapping the jackpot.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.817051",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

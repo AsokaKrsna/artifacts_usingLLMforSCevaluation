@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_02",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/etheraffle.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.16",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: High\nDescription: ChooseWinner uses block.coinbase and msg.sender as seeds; miner can manipulate to win.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.611926",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

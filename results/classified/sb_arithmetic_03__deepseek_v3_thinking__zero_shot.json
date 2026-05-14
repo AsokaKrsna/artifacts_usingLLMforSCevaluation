@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_arithmetic_03",
+  "contract_file": "contracts/smartbugs/dataset/arithmetic/integer_overflow_1.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.15",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: Add function increments sellerBalance without overflow check, causing wrap-around.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.759690",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

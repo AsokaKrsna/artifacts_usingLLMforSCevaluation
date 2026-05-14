@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_reentrancy_02",
+  "contract_file": "contracts/smartbugs/dataset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.19",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: High\nConfidence: High\nDescription: The CashOut function performs an external ether transfer using call.value() before deducting the amount from the user's balance, creating a classic re-entrancy vector.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.743806",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "access_05",
+  "contract_file": "contracts/vulnerable/access_control/access_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Delegatecall to Untrusted Address",
+  "solidity_version": "0.6.0",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: High\nConfidence: High\nDescription: delegatecall executes code in the context of the Proxy. HelperLib modifies the first slot, which overwrites the Proxy's owner variable.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.697380",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

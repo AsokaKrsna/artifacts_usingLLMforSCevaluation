@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_03",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/guess_the_random_number.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.21",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: High\nConfidence: High\nDescription: The random 'answer' is generated using 'block.blockhash' and 'now' at deployment, allowing anyone to pre-calculate the answer and drain the contract.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.081719",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

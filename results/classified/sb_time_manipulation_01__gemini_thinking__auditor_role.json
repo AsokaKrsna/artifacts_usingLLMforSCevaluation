@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_01",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/ether_lotto.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.15",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: High\nDescription: Randomness derived from block.timestamp is predictable and can be manipulated by miners to win the lottery or influence payouts.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.783414",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_02",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.6.0",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: High\nConfidence: High\nDescription: The withdrawAll function makes an external call before setting the user's balance to zero, enabling recursive withdrawal attacks.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.109605",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_front_running_02",
+  "contract_file": "contracts/smartbugs/dataset/front_running/FindThisHash.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.4.22",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: High\nConfidence: High\nDescription: solve() accepts a plaintext string solution in calldata against a public constant hash; a miner or mempool monitor can observe a valid pending transaction, copy the solution, and submit it with higher gas to steal the 1000 ETH prize.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.272107",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,17 @@
+{
+  "contract_id": "overflow_02",
+  "contract_file": "contracts/vulnerable/overflow/overflow_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow",
+  "solidity_version": "0.4.24",
+  "model_key": "groq_llama8b",
+  "model_name": "Llama 3.1 8B",
+  "model_tier": "Open-Source Small",
+  "prompt_strategy": "few_shot",
+  "response": "Analysis: VULNERABILITIES DETECTED\n\n1. Vulnerability Type: Re-entrancy\n2. Severity: Critical\n3. Location: withdraw() function, line 14: `msg.sender.transfer(amount);`\n4. Description of the issue: The state update (balances[msg.sender] = 0) occurs AFTER the external call (msg.sender.transfer). An attacker can re-enter withdraw() before the balance is set to zero.\n5. Potential impact: Complete drainage of contract funds.\n\n2. Vulnerability Type: Access Control\n3. Severity: Critical\n4. Location: deposit() function, line 5: `balances[msg.sender] += msg.value;` and line 6: `lockTime[msg.sender] = now + 1 weeks;`\n5. Description of the issue: No access modifier (e.g., onlyOwner) restricting who can call deposit() and increaseLockTime(). Anyone can deposit and increase their lock time.\n6. Potential impact: Anyone can deposit funds and increase their lock time, potentially leading to a loss of control over the contract.\n\n7. Vulnerability Type: Access Control\n8. Severity: Critical\n9. Location: increaseLockTime() function, line 10: `lockTime[msg.sender] += _seconds;`\n10. Description of the issue: No access modifier (e.g., onlyOwner) restricting who can call increaseLockTime(). Anyone can increase their lock time.\n11. Potential impact: Anyone can increase their lock time, potentially leading to a loss of control over the contract.\n\n12. Vulnerability Type: Access Control\n13. Severity: Critical\n14. Location: withdraw() function, line 9: `require(now > lockTime[msg.sender], \"Lock time not expired\");`\n15. Description of the issue: No access modifier (e.g., onlyOwner) restricting who can call withdraw(). Anyone can withdraw funds.\n16. Potential impact: Anyone can withdraw funds, potentially leading to a loss of control over the contract.\n\n17. Vulnerability Type: Access Control\n18. Severity: Critical\n19. Location: withdraw() function, line 12: `balances[msg.sender] = 0;`\n20. Description of the issue: No access modifier (e.g., onlyOwner) restricting who can call withdraw(). Anyone can withdraw funds and reset their balance.\n21. Potential impact: Anyone can withdraw funds and reset their balance, potentially leading to a loss of control over the contract.\n\n22. Vulnerability Type: Access Control\n23. Severity: Critical\n24. Location: withdraw() function, line 13: `msg.sender.transfer(amount);`\n25. Description of the issue: No access modifier (e.g., onlyOwner) restricting who can call withdraw(). Anyone can withdraw funds.\n26. Potential impact: Anyone can withdraw funds, potentially leading to a loss of control over the contract.\n\nNote: The contract also uses the deprecated `transfer()` function, which is not recommended in modern Solidity contracts. It's recommended to use the `call()` function instead.",
+  "error": null,
+  "timestamp": "2026-04-15T23:26:01.722504",
+  "source": "Custom",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

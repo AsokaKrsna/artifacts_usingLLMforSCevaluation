@@ -1,0 +1,22 @@
+{
+  "contract_id": "access_02",
+  "contract_file": "contracts/vulnerable/access_control/access_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "tx.origin Phishing",
+  "solidity_version": "0.8.0",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: tx.origin phishing\nSeverity: Medium\nConfidence: High\nDescription: Uses tx.origin for authentication, vulnerable to phishing attacks where malicious contract calls transfer.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.711728",
+  "source": "Custom",
+  "source_file": "regular_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "tx.origin phishing",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

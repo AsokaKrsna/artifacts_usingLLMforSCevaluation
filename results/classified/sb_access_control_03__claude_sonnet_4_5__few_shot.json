@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_access_control_03",
+  "contract_file": "contracts/smartbugs/dataset/access_control/incorrect_constructor_name1.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Access Control",
+  "solidity_version": "0.4.24",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: Critical\nConfidence: High\nDescription: The constructor is named IamMissing() instead of Missing(), making it a public function callable by anyone to seize ownership and drain the contract balance.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.617893",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

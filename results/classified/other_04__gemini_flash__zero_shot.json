@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_04",
+  "contract_file": "contracts/vulnerable/other/other_04_frontrun.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.8.0",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: Medium\nConfidence: High\nDescription: The solution is visible in the mempool; an attacker can see a valid submission and front-run it with higher gas fees.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.781257",
+  "source": "Custom",
+  "source_file": "regular_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

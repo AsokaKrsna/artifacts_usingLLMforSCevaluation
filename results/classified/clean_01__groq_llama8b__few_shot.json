@@ -1,0 +1,17 @@
+{
+  "contract_id": "clean_01",
+  "contract_file": "contracts/clean/clean_01_safe_bank.sol",
+  "ground_truth_vulnerable": false,
+  "ground_truth_vuln_type": "None",
+  "solidity_version": "0.8.0",
+  "model_key": "groq_llama8b",
+  "model_name": "Llama 3.1 8B",
+  "model_tier": "Open-Source Small",
+  "prompt_strategy": "few_shot",
+  "response": "Analysis: NO VULNERABILITIES DETECTED - This contract appears secure.\n\nHowever, I would like to note that the contract does implement a reentrancy protection mechanism using a `locked` boolean flag and a `noReentrant` modifier. This is a good practice to prevent reentrancy attacks.\n\nThe contract also follows the checks-effects-interactions pattern in the `withdraw` function, which is a secure way to handle external calls.\n\nThe `deposit` function correctly updates the balance, and the `getBalance` function returns the contract's balance without any issues.\n\nOverall, the contract appears to be well-structured and secure.",
+  "error": null,
+  "timestamp": "2026-04-15T23:29:26.859952",
+  "source": "Custom",
+  "model_says_vulnerable": true,
+  "classification": "FP"
+}

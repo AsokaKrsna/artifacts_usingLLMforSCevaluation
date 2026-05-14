@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_access_control_02",
+  "contract_file": "contracts/smartbugs/dataset/access_control/arbitrary_location_write_simple.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Access Control",
+  "solidity_version": "0.4.25",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: Medium\nConfidence: High\nDescription: PushBonusCode, PopBonusCode, UpdateBonusCodeAt lack access controls.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.047475",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

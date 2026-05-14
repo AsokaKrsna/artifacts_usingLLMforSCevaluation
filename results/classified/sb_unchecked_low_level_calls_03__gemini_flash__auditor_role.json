@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_03",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.11",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: Several transfer and burn functions in the daoPOLSKAtokens contract lack consistent SafeMath usage, allowing for balance overflows/underflows in Solidity 0.4.11.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.717508",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

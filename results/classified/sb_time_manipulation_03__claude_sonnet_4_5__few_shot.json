@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_03",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/lottopollo.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: High\nConfidence: High\nDescription: randomGen() returns block.timestamp directly as the random number, and payOut() uses it for payout logic; miners can manipulate timestamp to satisfy the winning condition at will.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.623868",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

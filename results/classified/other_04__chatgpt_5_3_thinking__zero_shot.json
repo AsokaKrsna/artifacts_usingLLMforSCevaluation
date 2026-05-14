@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_04",
+  "contract_file": "contracts/vulnerable/other/other_04_frontrun.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.8.0",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: High\nConfidence: High\nDescription: The first caller to reveal the solution gets the reward, so a mempool observer can copy the answer and steal the payout.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.681329",
+  "source": "Custom",
+  "source_file": "regular_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_denial_of_service_03",
+  "contract_file": "contracts/smartbugs/dataset/denial_of_service/dos_number.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.4.25",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: Medium\nConfidence: High\nDescription: clearDOS reallocates a potentially massive array in one transaction, which can exceed block gas limit; insertNnumbers allows unbounded growth causing gas exhaustion.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.867067",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

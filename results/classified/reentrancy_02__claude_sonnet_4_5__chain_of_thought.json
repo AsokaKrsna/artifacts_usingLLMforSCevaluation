@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_02",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.6.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Critical\nConfidence: High\nDescription: balances[msg.sender] is set to zero AFTER the external call{value: bal} in withdrawAll(), enabling a re-entrant attacker to repeatedly withdraw before the balance is cleared.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.251807",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

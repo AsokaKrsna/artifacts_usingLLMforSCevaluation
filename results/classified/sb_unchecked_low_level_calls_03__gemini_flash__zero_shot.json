@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_03",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.11",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: Some functions use SafeMath while others (like burn/transfer) use raw arithmetic, which in Solidity 0.4.11 allows for overflow/underflow attacks.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.792687",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

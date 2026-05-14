@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_01",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_01.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.24",
+  "model_key": "grok_expert",
+  "model_name": "Grok Expert",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Critical\nConfidence: High\nDescription: Withdraw sends Ether via call before subtracting from balances, enabling re-entrancy.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.175702",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_grokv4.2_expert.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

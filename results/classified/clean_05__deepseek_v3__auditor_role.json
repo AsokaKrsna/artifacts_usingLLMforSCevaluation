@@ -1,0 +1,22 @@
+{
+  "contract_id": "clean_05",
+  "contract_file": "contracts/clean/clean_05_voting.sol",
+  "ground_truth_vulnerable": false,
+  "ground_truth_vuln_type": "None",
+  "solidity_version": "0.8.0",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: Low\nConfidence: High\nDescription: WinningProposal function missing return statement; will return 0 by default, breaking logic.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.598596",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "Low",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "FP"
+}

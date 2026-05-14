@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_time_manipulation_01",
+  "contract_file": "contracts/smartbugs/dataset/time_manipulation/ether_lotto.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Timestamp Dependency",
+  "solidity_version": "0.4.15",
+  "model_key": "claude_opus_4_6",
+  "model_name": "Claude Opus 4.6 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: High\nConfidence: High\nDescription: Winning randomness derived solely from block.timestamp via sha3 is manipulable by miners to guarantee favorable outcomes.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.246937",
+  "source": "SmartBugs Curated",
+  "source_file": "chainofthought\\cot_opus4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

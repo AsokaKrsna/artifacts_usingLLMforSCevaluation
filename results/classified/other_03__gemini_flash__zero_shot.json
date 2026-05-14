@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_03",
+  "contract_file": "contracts/vulnerable/other/other_03_unchecked.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.6.0",
+  "model_key": "gemini_flash",
+  "model_name": "Gemini Flash",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: Medium\nConfidence: High\nDescription: In batchPayout, the return value of the external call is not checked, leading to potential failed payments without state reversal.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.780762",
+  "source": "Custom",
+  "source_file": "regular_geminiv3.1_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

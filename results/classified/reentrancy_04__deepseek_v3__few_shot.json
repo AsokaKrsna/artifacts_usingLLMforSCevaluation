@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_04",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_04.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.24",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Critical\nConfidence: High\nDescription: Call.value(amount) before resetting credit enables re-entrancy to drain funds.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.335868",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_04",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_04.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.24",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Critical\nConfidence: High\nDescription: In withdrawAll(), credit[msg.sender] = 0 is set AFTER the external msg.sender.call.value(amount)() succeeds, allowing recursive re-entrancy to drain the contract using Solidity 0.4.x low-level call.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.252940",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_04",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_04.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.24",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: High\nConfidence: High\nDescription: withdrawAll transfers Ether before setting credit to zero, which permits re-entrant draining of the pool.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.673197",
+  "source": "Custom",
+  "source_file": "regular_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

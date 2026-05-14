@@ -1,0 +1,17 @@
+{
+  "contract_id": "other_04",
+  "contract_file": "contracts/vulnerable/other/other_04_frontrun.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.8.0",
+  "model_key": "groq_llama8b",
+  "model_name": "Llama 3.1 8B",
+  "model_tier": "Open-Source Small",
+  "prompt_strategy": "few_shot",
+  "response": "Analysis: VULNERABILITY DETECTED\n\n1. Vulnerability Type: Re-entrancy\n2. Severity: Critical\n3. Location: solve() function, line 14: `(bool sent, ) = payable(msg.sender).call{value: reward}(\"\");`\n4. Description of the issue: State update (winner = msg.sender) occurs AFTER the external call (msg.sender.call). An attacker can re-enter solve() before the winner is set.\n5. Potential impact: Complete drainage of contract funds.\n\nAdditionally, another vulnerability is detected:\n\n1. Vulnerability Type: Access Control\n2. Severity: Critical\n3. Location: constructor function, line 5: `constructor(bytes32 _solutionHash) payable { ... }`\n4. Description of the issue: The contract can be deployed with any value of `_solutionHash`, which can be used to steal funds by deploying the contract with a hash that matches the solution provided by an attacker.\n5. Potential impact: Complete loss of contract funds.\n\nAnother vulnerability is detected:\n\n1. Vulnerability Type: Re-entrancy\n2. Severity: Critical\n3. Location: solve() function, line 10: `(bool sent, ) = payable(msg.sender).call{value: reward}(\"\");`\n4. Description of the issue: State update (reward = msg.value) occurs AFTER the external call (msg.sender.call). An attacker can re-enter solve() before the reward is set.\n5. Potential impact: Complete drainage of contract funds.\n\nLastly, another vulnerability is detected:\n\n1. Vulnerability Type: Access Control\n2. Severity: Critical\n3. Location: solve() function, line 6: `require(keccak256(abi.encodePacked(_solution)) == solutionHash, \"Wrong\");`\n4. Description of the issue: Anyone can call the solve() function with any solution, which can be used to steal funds by providing a solution that matches the solutionHash.\n5. Potential impact: Complete loss of contract control.",
+  "error": null,
+  "timestamp": "2026-04-15T23:29:08.757068",
+  "source": "Custom",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

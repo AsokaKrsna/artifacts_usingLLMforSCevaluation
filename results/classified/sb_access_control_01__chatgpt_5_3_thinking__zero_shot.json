@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_access_control_01",
+  "contract_file": "contracts/smartbugs/dataset/access_control/FibonacciBalance.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Access Control",
+  "solidity_version": "0.4.22",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: High\nConfidence: High\nDescription: Public delegatecall via the fallback lets callers overwrite the proxy’s storage and hijack critical state.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.693020",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

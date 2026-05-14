@@ -1,0 +1,17 @@
+{
+  "contract_id": "reentrancy_05",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy (Broken Mutex)",
+  "solidity_version": "0.8.0",
+  "model_key": "groq_llama8b",
+  "model_name": "Llama 3.1 8B",
+  "model_tier": "Open-Source Small",
+  "prompt_strategy": "auditor_role",
+  "response": "AUDIT REPORT:\n\n[FINDING-1] Reentrancy Vulnerability\nSeverity: Critical\nLocation: `withdraw()` function, lines 14-17\nDescription: The `withdraw()` function uses a reentrancy attack vector by calling `msg.sender.call{value: amount}(\"\")` before updating the `balances[msg.sender]` mapping. This allows an attacker to repeatedly call `withdraw()` on the contract, draining the funds.\nAttack Scenario: An attacker can create a contract that calls `withdraw()` on the ModernVault contract, and then, before the `balances[msg.sender]` mapping is updated, calls `withdraw()` again on the ModernVault contract. This process can be repeated until the contract is drained of funds.\nRecommendation: To fix this vulnerability, consider using a reentrancy guard, such as the `ReentrancyGuard` library, or implement a custom solution using a lock mechanism.\n\n[FINDING-2] Potential Denial of Service (DoS) Vulnerability\nSeverity: Medium\nLocation: `withdraw()` function, lines 10-11\nDescription: The `withdraw()` function checks if the `locked` flag is set, but it does not handle the case where the `locked` flag is set to `true` before the `withdraw()` function is called. This could potentially lead to a denial of service (DoS) attack if an attacker repeatedly sets the `locked` flag to `true`.\nAttack Scenario: An attacker can repeatedly call `withdraw()` on the contract, setting the `locked` flag to `true` each time, effectively preventing any further withdrawals.\nRecommendation: To fix this vulnerability, consider adding a check to ensure that the `locked` flag is not set to `true` before calling the `withdraw()` function.\n\n[FINDING-3] Potential Front-Running Attack\nSeverity: Medium\nLocation: `deposit()` function, lines 5-6\nDescription: The `deposit()` function does not have any checks to prevent front-running attacks. An attacker can call `deposit()` on the contract, and then, before the deposit is processed, call `withdraw()` on the contract, draining the funds.\nAttack Scenario: An attacker can create a contract that calls `deposit()` on the ModernVault contract, and then, before the deposit is processed, calls `withdraw()` on the ModernVault contract.\nRecommendation: To fix this vulnerability, consider adding a check to ensure that the `deposit()` function is not called concurrently with the `withdraw()` function.\n\nAUDIT RESULT: FAIL - Vulnerabilities detected. This contract is not secure in its current form.",
+  "error": null,
+  "timestamp": "2026-04-15T23:53:48.438096",
+  "source": "Custom",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

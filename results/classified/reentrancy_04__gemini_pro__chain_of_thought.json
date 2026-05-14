@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_04",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_04.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy",
+  "solidity_version": "0.4.24",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: High\nConfidence: High\nDescription: The external .call.value()() happens prior to zeroing the user's credit, which permits recursive withdrawal attacks.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.084653",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

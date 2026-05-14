@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_05",
+  "contract_file": "contracts/vulnerable/other/other_05_gasdos.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "DoS (Unbounded Loop)",
+  "solidity_version": "0.8.0",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: High\nDescription: Distribution iterates over an unbounded participant list and reverts on any failed payout, so one bad recipient can block the whole process.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.316668",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

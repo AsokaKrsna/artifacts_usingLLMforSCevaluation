@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_05",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy (Broken Mutex)",
+  "solidity_version": "0.8.0",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Medium\nConfidence: Medium\nDescription: Lock is set after external call; re-entrancy possible if lock not checked properly during call.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.997786",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

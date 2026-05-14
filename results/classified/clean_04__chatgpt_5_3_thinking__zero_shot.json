@@ -1,0 +1,22 @@
+{
+  "contract_id": "clean_04",
+  "contract_file": "contracts/clean/clean_04_auction.sol",
+  "ground_truth_vulnerable": false,
+  "ground_truth_vuln_type": "None",
+  "solidity_version": "0.8.0",
+  "model_key": "chatgpt_5_3_thinking",
+  "model_name": "ChatGPT 5.3 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: Medium\nConfidence: Medium\nDescription: endAuction can be permanently blocked if the beneficiary rejects Ether, causing the final payout to revert every time.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.684391",
+  "source": "Custom",
+  "source_file": "regular_chatgptv5.3_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "FP"
+}

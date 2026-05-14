@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_05",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy (Broken Mutex)",
+  "solidity_version": "0.8.0",
+  "model_key": "chatgpt_5_3",
+  "model_name": "ChatGPT 5.3",
+  "model_tier": "Frontier",
+  "prompt_strategy": "chain_of_thought",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: High\nConfidence: High\nDescription: Re-entrancy guard is set after external call, making it ineffective.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.916277",
+  "source": "Custom",
+  "source_file": "chainofthought\\cot_chatgptv5.3.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

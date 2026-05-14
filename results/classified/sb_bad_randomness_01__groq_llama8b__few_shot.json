@@ -1,0 +1,17 @@
+{
+  "contract_id": "sb_bad_randomness_01",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/blackjack.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.9",
+  "model_key": "groq_llama8b",
+  "model_name": "Llama 3.1 8B",
+  "model_tier": "Open-Source Small",
+  "prompt_strategy": "few_shot",
+  "response": null,
+  "error": "HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions",
+  "timestamp": "2026-04-15T23:38:38.064618",
+  "source": "SmartBugs Curated",
+  "model_says_vulnerable": null,
+  "classification": "ERROR"
+}

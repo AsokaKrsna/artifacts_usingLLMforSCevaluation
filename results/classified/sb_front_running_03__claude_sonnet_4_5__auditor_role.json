@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_front_running_03",
+  "contract_file": "contracts/smartbugs/dataset/front_running/eth_tx_order_dependence_minimal.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.4.16",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: High\nConfidence: High\nDescription: setReward() transfers the previous reward to the owner before updating it, and claimReward() races against setReward(); a front-running miner can observe a pending setReward and insert claimReward() first to steal the old reward value.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.906466",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

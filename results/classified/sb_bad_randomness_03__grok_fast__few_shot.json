@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_03",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/guess_the_random_number.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.21",
+  "model_key": "grok_fast",
+  "model_name": "Grok Fast",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Medium\nConfidence: High\nDescription: Answer computed from blockhash and now, fully predictable by attacker.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.515999",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_grok4.2_fast.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

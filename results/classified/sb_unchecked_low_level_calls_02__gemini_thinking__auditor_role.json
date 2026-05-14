@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_unchecked_low_level_calls_02",
+  "contract_file": "contracts/smartbugs/dataset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Unchecked External Calls",
+  "solidity_version": "0.4.10",
+  "model_key": "gemini_thinking",
+  "model_name": "Gemini Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Unchecked External Calls\nSeverity: Low\nConfidence: High\nDescription: The contract performs a low-level call to an arbitrary address without checking the return value, ignoring potential execution failures in the target.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.782494",
+  "source": "SmartBugs Curated",
+  "source_file": "auditrole\\auditrole_geminiv3.1_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Unchecked External Calls",
+  "parsed_severity": "Low",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

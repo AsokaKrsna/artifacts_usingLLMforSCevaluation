@@ -1,0 +1,22 @@
+{
+  "contract_id": "overflow_04",
+  "contract_file": "contracts/vulnerable/overflow/overflow_04.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.24",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: On ^0.4.24, balances[msg.sender] - _amount >= 0 always evaluates true for uint256 (wraps around), so the underflow check is meaningless and funds can be over-withdrawn.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.597980",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

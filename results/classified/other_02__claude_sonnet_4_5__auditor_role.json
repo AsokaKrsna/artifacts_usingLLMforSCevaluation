@@ -1,0 +1,22 @@
+{
+  "contract_id": "other_02",
+  "contract_file": "contracts/vulnerable/other/other_02_dos.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.8.0",
+  "model_key": "claude_sonnet_4_5",
+  "model_name": "Claude Sonnet 4.5 Thinking",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: High\nConfidence: High\nDescription: In bid(), refunding the previous highest bidder via a required external call means a malicious bidder can deploy a contract that reverts on receive(), permanently blocking any new bids and locking the auction.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.889143",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_sonnetv4.6_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

@@ -1,0 +1,22 @@
+{
+  "contract_id": "access_02",
+  "contract_file": "contracts/vulnerable/access_control/access_02.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "tx.origin Phishing",
+  "solidity_version": "0.8.0",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "auditor_role",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: High\nConfidence: High\nDescription: Relying on tx.origin for authorization makes the contract susceptible to phishing attacks if the owner interacts with a malicious intermediary contract.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:09.732167",
+  "source": "Custom",
+  "source_file": "auditrole\\auditrole_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

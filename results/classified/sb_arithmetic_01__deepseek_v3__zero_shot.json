@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_arithmetic_01",
+  "contract_file": "contracts/smartbugs/dataset/arithmetic/BECToken.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Integer Overflow/Underflow",
+  "solidity_version": "0.4.16",
+  "model_key": "deepseek_v3",
+  "model_name": "DeepSeek v3.2",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: High\nConfidence: High\nDescription: BatchTransfer multiplies cnt * _value without SafeMath in older Solidity, causing overflow.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.724951",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_deepseekv3.2.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

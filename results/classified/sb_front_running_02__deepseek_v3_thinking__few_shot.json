@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_front_running_02",
+  "contract_file": "contracts/smartbugs/dataset/front_running/FindThisHash.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.4.22",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Front-Running\nSeverity: High\nConfidence: High\nDescription: Solution is revealed in transaction, allowing attacker to front-run and claim reward.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.388199",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Front-Running",
+  "parsed_severity": "High",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

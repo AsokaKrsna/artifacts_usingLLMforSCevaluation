@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_access_control_02",
+  "contract_file": "contracts/smartbugs/dataset/access_control/arbitrary_location_write_simple.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Access Control",
+  "solidity_version": "0.4.25",
+  "model_key": "chatgpt_5_3",
+  "model_name": "ChatGPT 5.3",
+  "model_tier": "Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Integer Overflow\nSeverity: Medium\nConfidence: High\nDescription: Decrementing array length without proper check can underflow and corrupt storage.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.659595",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_chatgptv5.3.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Integer Overflow",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

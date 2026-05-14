@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_access_control_03",
+  "contract_file": "contracts/smartbugs/dataset/access_control/incorrect_constructor_name1.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Access Control",
+  "solidity_version": "0.4.24",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Access Control\nSeverity: Critical\nConfidence: High\nDescription: The constructor is misnamed (IamMissing vs Missing), making it a public function that anyone can call to claim ownership.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.447477",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Access Control",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

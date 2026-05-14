@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_denial_of_service_03",
+  "contract_file": "contracts/smartbugs/dataset/denial_of_service/dos_number.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Denial of Service",
+  "solidity_version": "0.4.25",
+  "model_key": "gemini_pro",
+  "model_name": "Gemini Pro",
+  "model_tier": "Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Denial of Service\nSeverity: Medium\nConfidence: Medium\nDescription: Manipulating array length and numElements in a loop without limits can cause transactions to exceed the block gas limit.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.449025",
+  "source": "SmartBugs Curated",
+  "source_file": "fewshot\\fewshot_geminiv3.1_pro.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Denial of Service",
+  "parsed_severity": "Medium",
+  "parsed_confidence": "Medium",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

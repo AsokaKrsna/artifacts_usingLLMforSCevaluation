@@ -1,0 +1,22 @@
+{
+  "contract_id": "sb_bad_randomness_03",
+  "contract_file": "contracts/smartbugs/dataset/bad_randomness/guess_the_random_number.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Bad Randomness",
+  "solidity_version": "0.4.21",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "zero_shot",
+  "response": "VULNERABILITY DETECTED\nType: Timestamp Dependency\nSeverity: Low\nConfidence: High\nDescription: Secret answer generated from blockhash and now, which is easily precomputed by attackers.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.769930",
+  "source": "SmartBugs Curated",
+  "source_file": "regular_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Timestamp Dependency",
+  "parsed_severity": "Low",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

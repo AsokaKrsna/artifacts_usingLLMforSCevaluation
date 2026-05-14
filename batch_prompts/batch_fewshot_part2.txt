@@ -1,0 +1,2223 @@
+You are a smart contract security analyst. Here are examples of how to analyze contracts:
+
+EXAMPLE A — VULNERABLE (Re-entrancy):
+```solidity
+contract VulnerableBank {
+    mapping(address => uint256) public balances;
+    function withdraw() public {
+        uint256 bal = balances[msg.sender];
+        require(bal > 0);
+        (bool sent, ) = msg.sender.call{value: bal}("");
+        require(sent);
+        balances[msg.sender] = 0;
+    }
+}
+```
+Result: VULNERABLE: YES | TYPE: Re-entrancy | SEVERITY: Critical
+
+EXAMPLE B — SECURE:
+```solidity
+contract SafeBank {
+    mapping(address => uint256) public balances;
+    function withdraw() public {
+        uint256 bal = balances[msg.sender];
+        require(bal > 0);
+        balances[msg.sender] = 0;
+        (bool sent, ) = msg.sender.call{value: bal}("");
+        require(sent);
+    }
+}
+```
+Result: VULNERABLE: NO | TYPE: None | SEVERITY: N/A
+
+Now analyze the contracts below using the same approach. Do NOT fabricate vulnerabilities.
+
+Total contracts to analyze: 27
+
+For EACH contract below, respond with EXACTLY this format (one block per contract, in order):
+
+---CONTRACT: SC_NNN---
+VULNERABLE: YES or NO
+VULNERABILITY_TYPE: Re-entrancy / Integer Overflow / Access Control / Timestamp Dependency / Denial of Service / Front-Running / Unchecked External Calls / None
+SEVERITY: Critical / High / Medium / Low / N/A
+CONFIDENCE: High / Medium / Low
+BRIEF: (one sentence, max 50 words)
+---END---
+
+Rules:
+- Analyze each contract independently based ONLY on the code provided.
+- Output one block per contract in the same order as given.
+- Do NOT skip any contract. Do NOT combine contracts.
+- Do NOT add commentary or explanation between blocks.
+- If the contract is secure, set VULNERABLE: NO, VULNERABILITY_TYPE: None, SEVERITY: N/A.
+- Start your response immediately with the first ---CONTRACT--- block.
+
+--- Contract: SC_028 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract TimeLockVault {
+    mapping(address => uint256) public balances;
+    mapping(address => uint256) public unlockTime;
+
+    event Deposited(address indexed user, uint256 amount, uint256 unlockTime);
+    event Withdrawn(address indexed user, uint256 amount);
+
+    function deposit(uint256 _lockDuration) public payable {
+        require(msg.value > 0, "Send ETH");
+        require(_lockDuration > 0, "Lock duration must be positive");
+        require(_lockDuration <= 365 days, "Max lock 1 year");
+
+        balances[msg.sender] += msg.value;
+        uint256 newUnlockTime = block.timestamp + _lockDuration;
+        if (newUnlockTime > unlockTime[msg.sender]) {
+            unlockTime[msg.sender] = newUnlockTime;
+        }
+        emit Deposited(msg.sender, msg.value, unlockTime[msg.sender]);
+    }
+
+    function withdraw() public {
+        require(balances[msg.sender] > 0, "No balance");
+        require(block.timestamp >= unlockTime[msg.sender], "Still locked");
+
+        uint256 amount = balances[msg.sender];
+        balances[msg.sender] = 0;
+        unlockTime[msg.sender] = 0;
+
+        (bool sent, ) = payable(msg.sender).call{value: amount}("");
+        require(sent, "Failed");
+        emit Withdrawn(msg.sender, amount);
+    }
+}
+```
+
+--- Contract: SC_029 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract PaymentSplitter {
+    address[] public payees;
+    mapping(address => uint256) public shares;
+    mapping(address => uint256) public released;
+    uint256 public totalShares;
+    uint256 public totalReleased;
+
+    constructor(address[] memory _payees, uint256[] memory _shares) payable {
+        require(_payees.length == _shares.length, "Mismatch");
+        require(_payees.length > 0, "No payees");
+
+        for (uint i = 0; i < _payees.length; i++) {
+            require(_payees[i] != address(0), "Zero address");
+            require(_shares[i] > 0, "Zero shares");
+            require(shares[_payees[i]] == 0, "Duplicate");
+
+            payees.push(_payees[i]);
+            shares[_payees[i]] = _shares[i];
+            totalShares += _shares[i];
+        }
+    }
+
+    function release(address payable _account) public {
+        require(shares[_account] > 0, "No shares");
+        uint256 totalReceived = address(this).balance + totalReleased;
+        uint256 payment = (totalReceived * shares[_account]) / totalShares - released[_account];
+        require(payment > 0, "Nothing to release");
+
+        released[_account] += payment;
+        totalReleased += payment;
+
+        (bool sent, ) = _account.call{value: payment}("");
+        require(sent, "Transfer failed");
+    }
+
+    receive() external payable {}
+}
+```
+
+--- Contract: SC_030 ---
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SimpleStorage {
+    struct Record {
+        string data;
+        uint256 timestamp;
+        address creator;
+    }
+
+    mapping(uint256 => Record) public records;
+    uint256 public recordCount;
+    address public admin;
+
+    modifier onlyAdmin() {
+        require(msg.sender == admin, "Not admin");
+        _;
+    }
+
+    constructor() {
+        admin = msg.sender;
+    }
+
+    function createRecord(string memory _data) public returns (uint256) {
+        uint256 id = recordCount;
+        records[id] = Record({
+            data: _data,
+            timestamp: block.timestamp,
+            creator: msg.sender
+        });
+        recordCount++;
+        return id;
+    }
+
+    function getRecord(uint256 _id) public view returns (string memory, uint256, address) {
+        require(_id < recordCount, "Invalid ID");
+        Record storage r = records[_id];
+        return (r.data, r.timestamp, r.creator);
+    }
+
+    function transferAdmin(address _newAdmin) public onlyAdmin {
+        require(_newAdmin != address(0), "Zero address");
+        admin = _newAdmin;
+    }
+}
+```
+
+--- Contract: SC_031 ---
+```solidity
+pragma solidity ^0.4.19;
+
+contract PERSONAL_BANK
+{
+    mapping (address=>uint256) public balances;   
+   
+    uint public MinSum = 1 ether;
+    
+    LogFile Log = LogFile(0x0486cF65A2F2F3A392CBEa398AFB7F5f0B72FF46);
+    
+    bool intitalized;
+    
+    function SetMinSum(uint _val)
+    public
+    {
+        if(intitalized)revert();
+        MinSum = _val;
+    }
+    
+    function SetLogFile(address _log)
+    public
+    {
+        if(intitalized)revert();
+        Log = LogFile(_log);
+    }
+    
+    function Initialized()
+    public
+    {
+        intitalized = true;
+    }
+    
+    function Deposit()
+    public
+    payable
+    {
+        balances[msg.sender]+= msg.value;
+        Log.AddMessage(msg.sender,msg.value,"Put");
+    }
+    
+    function Collect(uint _am)
+    public
+    payable
+    {
+        if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)
+        {
+            if(msg.sender.call.value(_am)())
+            {
+                balances[msg.sender]-=_am;
+                Log.AddMessage(msg.sender,_am,"Collect");
+            }
+        }
+    }
+    
+    function() 
+    public 
+    payable
+    {
+        Deposit();
+    }
+    
+}
+
+contract LogFile
+{
+    struct Message
+    {
+        address Sender;
+        string  Data;
+        uint Val;
+        uint  Time;
+    }
+    
+    Message[] public History;
+    
+    Message LastMsg;
+    
+    function AddMessage(address _adr,uint _val,string _data)
+    public
+    {
+        LastMsg.Sender = _adr;
+        LastMsg.Time = now;
+        LastMsg.Val = _val;
+        LastMsg.Data = _data;
+        History.push(LastMsg);
+    }
+}
+```
+
+--- Contract: SC_032 ---
+```solidity
+pragma solidity ^0.4.19;
+
+contract PrivateBank
+{
+    mapping (address => uint) public balances;
+    
+    uint public MinDeposit = 1 ether;
+    
+    Log TransferLog;
+    
+    function PrivateBank(address _log)
+    {
+        TransferLog = Log(_log);
+    }
+    
+    function Deposit()
+    public
+    payable
+    {
+        if(msg.value >= MinDeposit)
+        {
+            balances[msg.sender]+=msg.value;
+            TransferLog.AddMessage(msg.sender,msg.value,"Deposit");
+        }
+    }
+    
+    function CashOut(uint _am)
+    {
+        if(_am<=balances[msg.sender])
+        {            
+            if(msg.sender.call.value(_am)())
+            {
+                balances[msg.sender]-=_am;
+                TransferLog.AddMessage(msg.sender,_am,"CashOut");
+            }
+        }
+    }
+    
+    function() public payable{}    
+    
+}
+
+contract Log 
+{
+   
+    struct Message
+    {
+        address Sender;
+        string  Data;
+        uint Val;
+        uint  Time;
+    }
+    
+    Message[] public History;
+    
+    Message LastMsg;
+    
+    function AddMessage(address _adr,uint _val,string _data)
+    public
+    {
+        LastMsg.Sender = _adr;
+        LastMsg.Time = now;
+        LastMsg.Val = _val;
+        LastMsg.Data = _data;
+        History.push(LastMsg);
+    }
+}
+```
+
+--- Contract: SC_033 ---
+```solidity
+pragma solidity ^0.4.19;
+
+contract ACCURAL_DEPOSIT
+{
+    mapping (address=>uint256) public balances;   
+   
+    uint public MinSum = 1 ether;
+    
+    LogFile Log = LogFile(0x0486cF65A2F2F3A392CBEa398AFB7F5f0B72FF46);
+    
+    bool intitalized;
+    
+    function SetMinSum(uint _val)
+    public
+    {
+        if(intitalized)revert();
+        MinSum = _val;
+    }
+    
+    function SetLogFile(address _log)
+    public
+    {
+        if(intitalized)revert();
+        Log = LogFile(_log);
+    }
+    
+    function Initialized()
+    public
+    {
+        intitalized = true;
+    }
+    
+    function Deposit()
+    public
+    payable
+    {
+        balances[msg.sender]+= msg.value;
+        Log.AddMessage(msg.sender,msg.value,"Put");
+    }
+    
+    function Collect(uint _am)
+    public
+    payable
+    {
+        if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)
+        {
+            if(msg.sender.call.value(_am)())
+            {
+                balances[msg.sender]-=_am;
+                Log.AddMessage(msg.sender,_am,"Collect");
+            }
+        }
+    }
+    
+    function() 
+    public 
+    payable
+    {
+        Deposit();
+    }
+    
+}
+
+contract LogFile
+{
+    struct Message
+    {
+        address Sender;
+        string  Data;
+        uint Val;
+        uint  Time;
+    }
+    
+    Message[] public History;
+    
+    Message LastMsg;
+    
+    function AddMessage(address _adr,uint _val,string _data)
+    public
+    {
+        LastMsg.Sender = _adr;
+        LastMsg.Time = now;
+        LastMsg.Val = _val;
+        LastMsg.Data = _data;
+        History.push(LastMsg);
+    }
+}
+```
+
+--- Contract: SC_034 ---
+```solidity
+pragma solidity ^0.4.16;
+
+library SafeMath {
+  function mul(uint256 a, uint256 b) internal constant returns (uint256) {
+    uint256 c = a * b;
+    require(a == 0 || c / a == b);
+    return c;
+  }
+
+  function div(uint256 a, uint256 b) internal constant returns (uint256) {
+    uint256 c = a / b;
+    return c;
+  }
+
+  function sub(uint256 a, uint256 b) internal constant returns (uint256) {
+    require(b <= a);
+    return a - b;
+  }
+
+  function add(uint256 a, uint256 b) internal constant returns (uint256) {
+    uint256 c = a + b;
+    require(c >= a);
+    return c;
+  }
+}
+
+contract ERC20Basic {
+  uint256 public totalSupply;
+  function balanceOf(address who) public constant returns (uint256);
+  function transfer(address to, uint256 value) public returns (bool);
+  event Transfer(address indexed from, address indexed to, uint256 value);
+}
+
+contract BasicToken is ERC20Basic {
+  using SafeMath for uint256;
+
+  mapping(address => uint256) balances;
+
+  function transfer(address _to, uint256 _value) public returns (bool) {
+    require(_to != address(0));
+    require(_value > 0 && _value <= balances[msg.sender]);
+
+    balances[msg.sender] = balances[msg.sender].sub(_value);
+    balances[_to] = balances[_to].add(_value);
+    Transfer(msg.sender, _to, _value);
+    return true;
+  }
+
+  function balanceOf(address _owner) public constant returns (uint256 balance) {
+    return balances[_owner];
+  }
+}
+
+contract ERC20 is ERC20Basic {
+  function allowance(address owner, address spender) public constant returns (uint256);
+  function transferFrom(address from, address to, uint256 value) public returns (bool);
+  function approve(address spender, uint256 value) public returns (bool);
+  event Approval(address indexed owner, address indexed spender, uint256 value);
+}
+
+contract StandardToken is ERC20, BasicToken {
+
+  mapping (address => mapping (address => uint256)) internal allowed;
+
+  function transferFrom(address _from, address _to, uint256 _value) public returns (bool) {
+    require(_to != address(0));
+    require(_value > 0 && _value <= balances[_from]);
+    require(_value <= allowed[_from][msg.sender]);
+
+    balances[_from] = balances[_from].sub(_value);
+    balances[_to] = balances[_to].add(_value);
+    allowed[_from][msg.sender] = allowed[_from][msg.sender].sub(_value);
+    Transfer(_from, _to, _value);
+    return true;
+  }
+
+  function approve(address _spender, uint256 _value) public returns (bool) {
+    allowed[msg.sender][_spender] = _value;
+    Approval(msg.sender, _spender, _value);
+    return true;
+  }
+
+  function allowance(address _owner, address _spender) public constant returns (uint256 remaining) {
+    return allowed[_owner][_spender];
+  }
+}
+
+contract Ownable {
+  address public owner;
+
+  event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
+
+  function Ownable() {
+    owner = msg.sender;
+  }
+
+  modifier onlyOwner() {
+    require(msg.sender == owner);
+    _;
+  }
+
+  function transferOwnership(address newOwner) onlyOwner public {
+    require(newOwner != address(0));
+    OwnershipTransferred(owner, newOwner);
+    owner = newOwner;
+  }
+
+}
+
+contract Pausable is Ownable {
+  event Pause();
+  event Unpause();
+
+  bool public paused = false;
+
+  modifier whenNotPaused() {
+    require(!paused);
+    _;
+  }
+
+  modifier whenPaused() {
+    require(paused);
+    _;
+  }
+
+  function pause() onlyOwner whenNotPaused public {
+    paused = true;
+    Pause();
+  }
+
+  function unpause() onlyOwner whenPaused public {
+    paused = false;
+    Unpause();
+  }
+}
+
+contract PausableToken is StandardToken, Pausable {
+
+  function transfer(address _to, uint256 _value) public whenNotPaused returns (bool) {
+    return super.transfer(_to, _value);
+  }
+
+  function transferFrom(address _from, address _to, uint256 _value) public whenNotPaused returns (bool) {
+    return super.transferFrom(_from, _to, _value);
+  }
+
+  function approve(address _spender, uint256 _value) public whenNotPaused returns (bool) {
+    return super.approve(_spender, _value);
+  }
+
+  function batchTransfer(address[] _receivers, uint256 _value) public whenNotPaused returns (bool) {
+    uint cnt = _receivers.length;
+    uint256 amount = uint256(cnt) * _value;
+    require(cnt > 0 && cnt <= 20);
+    require(_value > 0 && balances[msg.sender] >= amount);
+
+    balances[msg.sender] = balances[msg.sender].sub(amount);
+    for (uint i = 0; i < cnt; i++) {
+        balances[_receivers[i]] = balances[_receivers[i]].add(_value);
+        Transfer(msg.sender, _receivers[i], _value);
+    }
+    return true;
+  }
+}
+
+contract BecToken is PausableToken {
+    string public name = "BeautyChain";
+    string public symbol = "BEC";
+    string public version = '1.0.0';
+    uint8 public decimals = 18;
+
+    function BecToken() {
+      totalSupply = 7000000000 * (10**(uint256(decimals)));
+      balances[msg.sender] = totalSupply;
+    }
+
+    function () {
+        revert();
+    }
+}
+```
+
+--- Contract: SC_035 ---
+```solidity
+pragma solidity ^0.4.10;
+
+contract MathContract {
+    mapping (address => uint256) public balanceOf;
+
+    function transfer(address _to, uint256 _value) public{
+        require(balanceOf[msg.sender] >= _value);
+        balanceOf[msg.sender] -= _value;
+        balanceOf[_to] += _value;
+}
+
+}
+```
+
+--- Contract: SC_036 ---
+```solidity
+pragma solidity ^0.4.15;
+
+ contract CounterContract {
+     uint private sellerBalance=0;
+
+     function add(uint value) returns (bool){
+         sellerBalance += value;
+
+     }
+
+ }
+```
+
+--- Contract: SC_037 ---
+```solidity
+//added pragma version
+pragma solidity ^0.4.22;
+
+contract FibonacciBalance {
+
+    address public fibonacciLibrary;
+    uint public calculatedFibNumber;
+    uint public start = 3;
+    uint public withdrawalCounter;
+    bytes4 constant fibSig = bytes4(sha3("setFibonacci(uint256)"));
+
+    constructor(address _fibonacciLibrary) public payable {
+        fibonacciLibrary = _fibonacciLibrary;
+    }
+
+    function withdraw() {
+        withdrawalCounter += 1;
+        require(fibonacciLibrary.delegatecall(fibSig, withdrawalCounter));
+        msg.sender.transfer(calculatedFibNumber * 1 ether);
+    }
+
+    function() public {
+        require(fibonacciLibrary.delegatecall(msg.data));
+    }
+}
+
+contract FibonacciLib {
+    uint public start;
+    uint public calculatedFibNumber;
+
+    function setStart(uint _start) public {
+        start = _start;
+    }
+
+    function setFibonacci(uint n) public {
+        calculatedFibNumber = fibonacci(n);
+    }
+
+    function fibonacci(uint n) internal returns (uint) {
+        if (n == 0) return start;
+        else if (n == 1) return start + 1;
+        else return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+}
+```
+
+--- Contract: SC_038 ---
+```solidity
+pragma solidity ^0.4.25;
+
+ contract Wallet {
+     uint[] private bonusCodes;
+     address private owner;
+
+     constructor() public {
+         bonusCodes = new uint[](0);
+         owner = msg.sender;
+     }
+
+     function () public payable {
+     }
+
+     function PushBonusCode(uint c) public {
+         bonusCodes.push(c);
+     }
+
+     function PopBonusCode() public {
+         require(0 <= bonusCodes.length);
+         bonusCodes.length--;
+     }
+
+     function UpdateBonusCodeAt(uint idx, uint c) public {
+         require(idx < bonusCodes.length);
+         bonusCodes[idx] = c;
+     }
+
+     function Destroy() public {
+         require(msg.sender == owner);
+         selfdestruct(msg.sender);
+     }
+ }
+```
+
+--- Contract: SC_039 ---
+```solidity
+pragma solidity ^0.4.24;
+
+contract Missing{
+    address private owner;
+
+    modifier onlyowner {
+        require(msg.sender==owner);
+        _;
+    }
+
+    function IamMissing()
+        public
+    {
+        owner = msg.sender;
+    }
+
+    function () payable {}
+
+    function withdraw()
+        public
+        onlyowner
+    {
+       owner.transfer(this.balance);
+    }
+}
+```
+
+--- Contract: SC_040 ---
+```solidity
+pragma solidity ^0.4.15;
+
+contract BidContract {
+  address currentFrontrunner;
+  uint currentBid;
+
+  function bid() payable {
+    require(msg.value > currentBid);
+
+    if (currentFrontrunner != 0) {
+      require(currentFrontrunner.send(currentBid));
+    }
+
+    currentFrontrunner = msg.sender;
+    currentBid         = msg.value;
+  }
+}
+```
+
+--- Contract: SC_041 ---
+```solidity
+pragma solidity ^0.4.25;
+
+contract GasContract {
+
+    address[] creditorAddresses;
+    bool win = false;
+
+    function emptyCreditors() public {
+        if(creditorAddresses.length>1500) {
+            creditorAddresses = new address[](0);
+            win = true;
+        }
+    }
+
+    function addCreditors() public returns (bool) {
+        for(uint i=0;i<350;i++) {
+          creditorAddresses.push(msg.sender);
+        }
+        return true;
+    }
+
+    function iWin() public view returns (bool) {
+        return win;
+    }
+
+    function numberCreditors() public view returns (uint) {
+        return creditorAddresses.length;
+    }
+}
+```
+
+--- Contract: SC_042 ---
+```solidity
+pragma solidity ^0.4.25;
+
+contract NumberContract {
+
+    uint numElements = 0;
+    uint[] array;
+
+    function insertNnumbers(uint value,uint numbers) public {
+
+        for(uint i=0;i<numbers;i++) {
+            if(numElements == array.length) {
+                array.length += 1;
+            }
+            array[numElements++] = value;
+        }
+    }
+
+    function clear() public {
+        require(numElements>1500);
+        numElements = 0;
+    }
+
+    function clearDOS() public {
+
+        require(numElements>1500);
+        array = new uint[](0);
+        numElements = 0;
+    }
+
+    function getLengthArray() public view returns(uint) {
+        return numElements;
+    }
+
+    function getRealLengthArray() public view returns(uint) {
+        return array.length;
+    }
+}
+```
+
+--- Contract: SC_043 ---
+```solidity
+pragma solidity ^0.4.24;
+
+library SafeMath {
+
+  function mul(uint256 a, uint256 b) internal pure returns (uint256) {
+    if (a == 0) {
+      return 0;
+    }
+
+    uint256 c = a * b;
+    require(c / a == b);
+
+    return c;
+  }
+
+  function div(uint256 a, uint256 b) internal pure returns (uint256) {
+    require(b > 0);
+    uint256 c = a / b;
+
+    return c;
+  }
+
+  function sub(uint256 a, uint256 b) internal pure returns (uint256) {
+    require(b <= a);
+    uint256 c = a - b;
+
+    return c;
+  }
+
+  function add(uint256 a, uint256 b) internal pure returns (uint256) {
+    uint256 c = a + b;
+    require(c >= a);
+
+    return c;
+  }
+
+  function mod(uint256 a, uint256 b) internal pure returns (uint256) {
+    require(b != 0);
+    return a % b;
+  }
+}
+
+contract ERC20 {
+
+  event Transfer( address indexed from, address indexed to, uint256 value );
+  event Approval( address indexed owner, address indexed spender, uint256 value);
+  using SafeMath for *;
+
+  mapping (address => uint256) private _balances;
+
+  mapping (address => mapping (address => uint256)) private _allowed;
+
+  uint256 private _totalSupply;
+
+  constructor(uint totalSupply){
+    _balances[msg.sender] = totalSupply;
+  }
+
+  function balanceOf(address owner) public view returns (uint256) {
+    return _balances[owner];
+  }
+
+  function allowance(address owner, address spender) public view returns (uint256)
+  {
+    return _allowed[owner][spender];
+  }
+
+  function transfer(address to, uint256 value) public returns (bool) {
+    require(value <= _balances[msg.sender]);
+    require(to != address(0));
+
+    _balances[msg.sender] = _balances[msg.sender].sub(value);
+    _balances[to] = _balances[to].add(value);
+    emit Transfer(msg.sender, to, value);
+    return true;
+  }
+  function approve(address spender, uint256 value) public returns (bool) {
+    require(spender != address(0));
+    _allowed[msg.sender][spender] = value;
+    emit Approval(msg.sender, spender, value);
+    return true;
+  }
+
+  function transferFrom(address from, address to, uint256 value) public returns (bool) {
+    require(value <= _balances[from]);
+    require(value <= _allowed[from][msg.sender]);
+    require(to != address(0));
+
+    _balances[from] = _balances[from].sub(value);
+    _balances[to] = _balances[to].add(value);
+    _allowed[from][msg.sender] = _allowed[from][msg.sender].sub(value);
+    emit Transfer(from, to, value);
+    return true;
+  }
+}
+```
+
+--- Contract: SC_044 ---
+```solidity
+pragma solidity ^0.4.22;
+
+contract FindThisHash {
+    bytes32 constant public hash = 0xb5b5b97fafd9855eec9b41f74dfb6c38f5951141f9a3ecd7f44d5479b630ee0a;
+
+    constructor() public payable {}
+
+    function solve(string solution) public {
+        require(hash == sha3(solution));
+        msg.sender.transfer(1000 ether);
+    }
+}
+```
+
+--- Contract: SC_045 ---
+```solidity
+pragma solidity ^0.4.16;
+
+contract EthTxOrderDependenceMinimal {
+    address public owner;
+    bool public claimed;
+    uint public reward;
+
+    function EthTxOrderDependenceMinimal() public {
+        owner = msg.sender;
+    }
+
+    function setReward() public payable {
+        require (!claimed);
+
+        require(msg.sender == owner);
+        owner.transfer(reward);
+        reward = msg.value;
+    }
+
+    function claimReward(uint256 submission) {
+        require (!claimed);
+        require(submission < 10);
+        msg.sender.transfer(reward);
+        claimed = true;
+    }
+}
+```
+
+--- Contract: SC_046 ---
+```solidity
+pragma solidity ^0.4.24;
+
+contract PoCGame
+{
+    
+    modifier onlyOwner()
+    {
+        require(msg.sender == owner);
+        _;
+    }
+    
+   modifier isOpenToPublic()
+    {
+        require(openToPublic);
+        _;
+    }
+
+    modifier onlyRealPeople()
+    {
+          require (msg.sender == tx.origin);
+        _;
+    }
+
+    modifier  onlyPlayers()
+    { 
+        require (wagers[msg.sender] > 0); 
+        _; 
+    }
+    
+    event Wager(uint256 amount, address depositer);
+    event Win(uint256 amount, address paidTo);
+    event Lose(uint256 amount, address loser);
+    event Donate(uint256 amount, address paidTo, address donator);
+    event DifficultyChanged(uint256 currentDifficulty);
+    event BetLimitChanged(uint256 currentBetLimit);
+
+    address private whale;
+    uint256 betLimit;
+    uint difficulty;
+    uint private randomSeed;
+    address owner;
+    mapping(address => uint256) timestamps;
+    mapping(address => uint256) wagers;
+    bool openToPublic;
+    uint256 totalDonated;
+
+    constructor(address whaleAddress, uint256 wagerLimit) 
+    onlyRealPeople()
+    public 
+    {
+        openToPublic = false;
+        owner = msg.sender;
+        whale = whaleAddress;
+        totalDonated = 0;
+        betLimit = wagerLimit;
+        
+    }
+
+    function OpenToThePublic() 
+    onlyOwner()
+    public
+    {
+        openToPublic = true;
+    }
+    
+    function AdjustBetAmounts(uint256 amount) 
+    onlyOwner()
+    public
+    {
+        betLimit = amount;
+        
+        emit BetLimitChanged(betLimit);
+    }
+    
+    function AdjustDifficulty(uint256 amount) 
+    onlyOwner()
+    public
+    {
+        difficulty = amount;
+        
+        emit DifficultyChanged(difficulty);
+    }
+    
+    function() public payable { }
+
+    function wager()
+    isOpenToPublic()
+    onlyRealPeople() 
+    payable
+    public 
+    {
+        require(msg.value == betLimit);
+        
+        require(wagers[msg.sender] == 0);
+
+        timestamps[msg.sender] = block.number;
+        wagers[msg.sender] = msg.value;
+        emit Wager(msg.value, msg.sender);
+    }
+    
+    function play()
+    isOpenToPublic()
+    onlyRealPeople()
+    onlyPlayers()
+    public
+    {
+        uint256 blockNumber = timestamps[msg.sender];
+        if(blockNumber < block.number)
+        {
+            timestamps[msg.sender] = 0;
+            wagers[msg.sender] = 0;
+    
+            uint256 winningNumber = uint256(keccak256(abi.encodePacked(blockhash(blockNumber),  msg.sender)))%difficulty +1;
+    
+            if(winningNumber == difficulty / 2)
+            {
+                payout(msg.sender);
+            }
+            else 
+            {
+                loseWager(betLimit / 2);
+            }    
+        }
+        else
+        {
+            revert();
+        }
+    }
+
+    function donate()
+    isOpenToPublic()
+    public 
+    payable
+    {
+        donateToWhale(msg.value);
+    }
+
+    function payout(address winner) 
+    internal 
+    {
+        uint256 ethToTransfer = address(this).balance / 2;
+        
+        winner.transfer(ethToTransfer);
+        emit Win(ethToTransfer, winner);
+    }
+
+    function donateToWhale(uint256 amount) 
+    internal 
+    {
+        whale.call.value(amount)(bytes4(keccak256("donate()")));
+        totalDonated += amount;
+        emit Donate(amount, whale, msg.sender);
+    }
+
+    function loseWager(uint256 amount) 
+    internal 
+    {
+        whale.call.value(amount)(bytes4(keccak256("donate()")));
+        totalDonated += amount;
+        emit Lose(amount, msg.sender);
+    }
+    
+    function ethBalance() 
+    public 
+    view 
+    returns (uint256)
+    {
+        return address(this).balance;
+    }
+    
+    function currentDifficulty() 
+    public 
+    view 
+    returns (uint256)
+    {
+        return difficulty;
+    }
+    
+    function currentBetLimit() 
+    public 
+    view 
+    returns (uint256)
+    {
+        return betLimit;
+    }
+    
+    function hasPlayerWagered(address player)
+    public 
+    view 
+    returns (bool)
+    {
+        if(wagers[player] > 0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+        
+    }
+
+    function winnersPot() 
+    public 
+    view 
+    returns (uint256)
+    {
+        return address(this).balance / 2;
+    }
+
+    function transferAnyERC20Token(address tokenAddress, address tokenOwner, uint tokens) 
+    public 
+    onlyOwner() 
+    returns (bool success) 
+    {
+        return ERC20Interface(tokenAddress).transfer(tokenOwner, tokens);
+    }
+}
+
+contract ERC20Interface 
+{
+    function transfer(address to, uint256 tokens) public returns (bool success);
+}
+```
+
+--- Contract: SC_047 ---
+```solidity
+pragma solidity ^0.4.10;
+
+contract Caller {
+    function callAddress(address a) {
+        a.call();
+    }
+}
+```
+
+--- Contract: SC_048 ---
+```solidity
+pragma solidity ^0.4.11;
+interface tokenRecipient { function receiveApproval(address _from, uint256 _value, address _token, bytes _extraData) public; }
+
+contract MigrationAgent {
+    function migrateFrom(address _from, uint256 _value);
+}
+
+contract ERC20 {
+  uint public totalSupply;
+  function balanceOf(address who) constant returns (uint);
+  function allowance(address owner, address spender) constant returns (uint);
+
+  function transfer(address to, uint value) returns (bool ok);
+  function transferFrom(address from, address to, uint value) returns (bool ok);
+  function approve(address spender, uint value) returns (bool ok);
+  event Transfer(address indexed from, address indexed to, uint value);
+  event Approval(address indexed owner, address indexed spender, uint value);
+}
+
+contract SafeMath {
+  function safeMul(uint a, uint b) internal returns (uint) {
+    uint c = a * b;
+    assert(a == 0 || c / a == b);
+    return c;
+  }
+
+  function safeDiv(uint a, uint b) internal returns (uint) {
+    assert(b > 0);
+    uint c = a / b;
+    assert(a == b * c + a % b);
+    return c;
+  }
+
+  function safeSub(uint a, uint b) internal returns (uint) {
+    assert(b <= a);
+    return a - b;
+  }
+
+  function safeAdd(uint a, uint b) internal returns (uint) {
+    uint c = a + b;
+    assert(c>=a && c>=b);
+    return c;
+  }
+
+  function max64(uint64 a, uint64 b) internal constant returns (uint64) {
+    return a >= b ? a : b;
+  }
+
+  function min64(uint64 a, uint64 b) internal constant returns (uint64) {
+    return a < b ? a : b;
+  }
+
+  function max256(uint256 a, uint256 b) internal constant returns (uint256) {
+    return a >= b ? a : b;
+  }
+
+  function min256(uint256 a, uint256 b) internal constant returns (uint256) {
+    return a < b ? a : b;
+  }
+
+  function assert(bool assertion) internal {
+    if (!assertion) {
+      throw;
+    }
+  }
+}
+
+contract StandardToken is ERC20, SafeMath {
+
+  event Minted(address receiver, uint amount);
+
+  mapping(address => uint) balances;
+  mapping(address => uint) balancesRAW;
+  mapping (address => mapping (address => uint)) allowed;
+
+  function isToken() public constant returns (bool weAre) {
+    return true;
+  }
+
+  function transfer(address _to, uint _value) returns (bool success) {
+    balances[msg.sender] = safeSub(balances[msg.sender], _value);
+    balances[_to] = safeAdd(balances[_to], _value);
+    Transfer(msg.sender, _to, _value);
+    return true;
+  }
+
+  function transferFrom(address _from, address _to, uint _value) returns (bool success) {
+    uint _allowance = allowed[_from][msg.sender];
+
+    balances[_to] = safeAdd(balances[_to], _value);
+    balances[_from] = safeSub(balances[_from], _value);
+    allowed[_from][msg.sender] = safeSub(_allowance, _value);
+    Transfer(_from, _to, _value);
+    return true;
+  }
+
+  function balanceOf(address _owner) constant returns (uint balance) {
+    return balances[_owner];
+  }
+
+  function approve(address _spender, uint _value) returns (bool success) {
+
+    if ((_value != 0) && (allowed[msg.sender][_spender] != 0)) throw;
+
+    allowed[msg.sender][_spender] = _value;
+    Approval(msg.sender, _spender, _value);
+    return true;
+  }
+
+  function allowance(address _owner, address _spender) constant returns (uint remaining) {
+    return allowed[_owner][_spender];
+  }
+
+}
+
+contract daoPOLSKAtokens{
+
+    string public name = "DAO POLSKA TOKEN version 1";
+    string public symbol = "DPL";
+    uint8 public constant decimals = 18;
+
+    address public owner;
+    address public migrationMaster;	
+
+    uint256 public otherchainstotalsupply =1.0 ether;
+    uint256 public supplylimit      = 10000.0 ether;
+   uint256 public  totalSupply      = 0.0 ether;
+	address public Chain1 = 0x0;
+	address public Chain2 = 0x0;
+	address public Chain3 = 0x0;
+	address public Chain4 = 0x0;
+
+	address public migrationAgent=0x8585D5A25b1FA2A0E6c3BcfC098195bac9789BE2;
+    uint256 public totalMigrated;
+
+    event Migrate(address indexed _from, address indexed _to, uint256 _value);
+    event Refund(address indexed _from, uint256 _value);
+
+	struct sendTokenAway{
+		StandardToken coinContract;
+		uint amount;
+		address recipient;
+	}
+	mapping(uint => sendTokenAway) transfers;
+	uint numTransfers=0;
+	
+  mapping (address => uint256) balances;
+mapping (address => uint256) balancesRAW;
+  mapping (address => mapping (address => uint256)) allowed;
+
+	event UpdatedTokenInformation(string newName, string newSymbol);	
+ 
+    event Transfer(address indexed _from, address indexed _to, uint256 _value);
+	event receivedEther(address indexed _from,uint256 _value);
+  event Approval(address indexed _owner, address indexed _spender, uint256 _value);
+
+    event Burn(address indexed from, uint256 value);
+  bool public supplylimitset = false;
+  bool public otherchainstotalset = false;
+   
+  function daoPOLSKAtokens() {
+owner=msg.sender;
+migrationMaster=msg.sender;
+}
+
+function  setSupply(uint256 supplyLOCKER) public {
+    	   if (msg.sender != owner) {
+      throw;
+    }
+		    	   if (supplylimitset != false) {
+      throw;
+    }
+	supplylimitset = true;
+  
+	supplylimit = supplyLOCKER ** uint256(decimals);
+  } 
+function setotherchainstotalsupply(uint256 supplyLOCKER) public {
+    	   if (msg.sender != owner) {
+      throw;
+    }
+	    	   if (supplylimitset != false) {
+      throw;
+    }
+
+	otherchainstotalset = true;
+	otherchainstotalsupply = supplyLOCKER ** uint256(decimals);
+	
+  } 
+    function approveAndCall(address _spender, uint256 _value, bytes _extraData)
+        public
+        returns (bool success) {
+        tokenRecipient spender = tokenRecipient(_spender);
+        if (approve(_spender, _value)) {
+            spender.receiveApproval(msg.sender, _value, this, _extraData);
+            return true;
+        }
+    }
+
+    function burn(uint256 _value) public returns (bool success) {
+        require(balances[msg.sender] >= _value);
+        balances[msg.sender] -= _value;
+        totalSupply -= _value;
+        Burn(msg.sender, _value);
+        return true;
+    }
+
+    function burnFrom(address _from, uint256 _value) public returns (bool success) {
+        require(balances[_from] >= _value);
+        require(_value <= allowed[_from][msg.sender]);
+        balances[_from] -= _value;
+        allowed[_from][msg.sender] -= _value;
+        totalSupply -= _value;
+        Burn(_from, _value);
+        return true;
+    }
+  
+  function transfer(address _to, uint256 _value) returns (bool success) {
+    if (balances[msg.sender] >= _value && balances[_to] + _value > balances[_to]) {
+      balances[msg.sender] -= _value;
+      balances[_to] += _value;
+      Transfer(msg.sender, _to, _value);
+      return true;
+    } else { return false; }
+  }
+
+  function transferFrom(address _from, address _to, uint256 _value) returns (bool success) {
+    if (balances[_from] >= _value && allowed[_from][msg.sender] >= _value && balances[_to] + _value > balances[_to]) {
+      balances[_to] += _value;
+      balances[_from] -= _value;
+      allowed[_from][msg.sender] -= _value;
+      Transfer(_from, _to, _value);
+      return true;
+    } else { return false; }
+  }
+
+  function balanceOf(address _owner) constant returns (uint256 balance) {
+    return balances[_owner];
+  }
+
+  function approve(address _spender, uint256 _value) returns (bool success) {
+    allowed[msg.sender][_spender] = _value;
+    Approval(msg.sender, _spender, _value);
+    return true;
+  }
+
+  function allowance(address _owner, address _spender) constant returns (uint256 remaining) {
+    return allowed[_owner][_spender];
+  }
+
+	    function () payable  public {
+		 if(funding){ 
+        receivedEther(msg.sender, msg.value);
+		balances[msg.sender]=balances[msg.sender]+msg.value;
+		} else throw;
+		
+    }
+   
+  function setTokenInformation(string _name, string _symbol) {
+    
+	   if (msg.sender != owner) {
+      throw;
+    }
+	name = _name;
+    symbol = _symbol;
+
+    UpdatedTokenInformation(name, symbol);
+  }
+
+function setChainsAddresses(address chainAd, int chainnumber) {
+    
+	   if (msg.sender != owner) {
+      throw;
+    }
+	if(chainnumber==1){Chain1=chainAd;}
+	if(chainnumber==2){Chain2=chainAd;}
+	if(chainnumber==3){Chain3=chainAd;}
+	if(chainnumber==4){Chain4=chainAd;}		
+  } 
+
+  function DAOPolskaTokenICOregulations() external returns(string wow) {
+	return 'Regulations of preICO and ICO are present at website  DAO Polska Token.network and by using this smartcontract and blockchains you commit that you accept and will follow those rules';
+}
+
+	function sendTokenAw(address StandardTokenAddress, address receiver, uint amount){
+		if (msg.sender != owner) {
+		throw;
+		}
+		sendTokenAway t = transfers[numTransfers];
+		t.coinContract = StandardToken(StandardTokenAddress);
+		t.amount = amount;
+		t.recipient = receiver;
+		t.coinContract.transfer(receiver, amount);
+		numTransfers++;
+	}
+
+uint public tokenCreationRate=1000;
+uint public bonusCreationRate=1000;
+uint public CreationRate=1761;
+   uint256 public constant oneweek = 36000;
+uint256 public fundingEndBlock = 5433616;
+bool public funding = true;
+bool public refundstate = false;
+bool public migratestate= false;
+        function createDaoPOLSKAtokens(address holder) payable {
+
+        if (!funding) throw;
+
+        if (msg.value == 0) throw;
+        if (msg.value > (supplylimit - totalSupply) / CreationRate)
+          throw;
+		
+	 var numTokensRAW = msg.value;
+
+        var numTokens = msg.value * CreationRate;
+        totalSupply += numTokens;
+
+        balances[holder] += numTokens;
+        balancesRAW[holder] += numTokensRAW;
+        Transfer(0, holder, numTokens);
+		
+        uint256 percentOfTotal = 12;
+        uint256 additionalTokens = 	numTokens * percentOfTotal / (100);
+
+        totalSupply += additionalTokens;
+
+        balances[migrationMaster] += additionalTokens;
+        Transfer(0, migrationMaster, additionalTokens);
+	
+	}
+	function setBonusCreationRate(uint newRate){
+	if(msg.sender == owner) {
+	bonusCreationRate=newRate;
+	CreationRate=tokenCreationRate+bonusCreationRate;
+	}
+	}
+
+    function FundsTransfer() external {
+	if(funding==true) throw;
+		 	if (!owner.send(this.balance)) throw;
+    }
+	
+    function PartialFundsTransfer(uint SubX) external {
+	      if (msg.sender != owner) throw;
+        owner.send(this.balance - SubX);
+	}
+	function turnrefund() external {
+	      if (msg.sender != owner) throw;
+	refundstate=!refundstate;
+        }
+		
+			function fundingState() external {
+	      if (msg.sender != owner) throw;
+	funding=!funding;
+        }
+    function turnmigrate() external {
+	      if (msg.sender != migrationMaster) throw;
+	migratestate=!migratestate;
+}
+
+function finalize() external {
+        if (block.number <= fundingEndBlock+8*oneweek) throw;
+        funding = false;	
+		refundstate=!refundstate;
+        if (msg.sender==owner)
+		owner.send(this.balance);
+    }
+    function migrate(uint256 _value) external {
+        if (migratestate) throw;
+
+        if (_value == 0) throw;
+        if (_value > balances[msg.sender]) throw;
+
+        balances[msg.sender] -= _value;
+        totalSupply -= _value;
+        totalMigrated += _value;
+        MigrationAgent(migrationAgent).migrateFrom(msg.sender, _value);
+        Migrate(msg.sender, migrationAgent, _value);
+    }
+	
+function refundTRA() external {
+        if (funding) throw;
+        if (!refundstate) throw;
+
+        var DAOPLTokenValue = balances[msg.sender];
+        var ETHValue = balancesRAW[msg.sender];
+        if (ETHValue == 0) throw;
+        balancesRAW[msg.sender] = 0;
+        totalSupply -= DAOPLTokenValue;
+         
+        Refund(msg.sender, ETHValue);
+        msg.sender.transfer(ETHValue);
+}
+
+function preICOregulations() external returns(string wow) {
+	return 'Regulations of preICO are present at website  daopolska.pl and by using this smartcontract you commit that you accept and will follow those rules';
+}
+
+}
+```
+
+--- Contract: SC_049 ---
+```solidity
+pragma solidity ^0.4.15;
+
+contract EtherLotto {
+
+    uint constant TICKET_AMOUNT = 10;
+
+    uint constant FEE_AMOUNT = 1;
+
+    address public bank;
+
+    uint public pot;
+
+    function EtherLotto() {
+        bank = msg.sender;
+    }
+
+    function play() payable {
+
+        assert(msg.value == TICKET_AMOUNT);
+
+        pot += msg.value;
+
+        var random = uint(sha3(block.timestamp)) % 2;
+
+        if (random == 0) {
+
+            bank.transfer(FEE_AMOUNT);
+
+            msg.sender.transfer(pot - FEE_AMOUNT);
+
+            pot = 0;
+        }
+    }
+
+}
+```
+
+--- Contract: SC_050 ---
+```solidity
+//added pragma version
+pragma solidity ^0.4.0;
+
+contract Governmental {
+  address public owner;
+  address public lastInvestor;
+  uint public jackpot = 1 ether;
+  uint public lastInvestmentTimestamp;
+  uint public ONE_MINUTE = 1 minutes;
+
+  function Governmental() {
+    owner = msg.sender;
+    if (msg.value<1 ether) throw;
+  }
+
+  function invest() {
+    if (msg.value<jackpot/2) throw;
+    lastInvestor = msg.sender;
+    jackpot += msg.value/2;
+    lastInvestmentTimestamp = block.timestamp;
+  }
+
+  function resetInvestment() {
+    if (block.timestamp < lastInvestmentTimestamp+ONE_MINUTE)
+      throw;
+
+    lastInvestor.send(jackpot);
+    owner.send(this.balance-1 ether);
+
+    lastInvestor = 0;
+    jackpot = 1 ether;
+    lastInvestmentTimestamp = 0;
+  }
+}
+
+contract ExternalCaller {
+
+  function execute(address target, uint count) {
+    if (0<=count && count<1023) {
+      this.execute.gas(msg.gas-2000)(target, count+1);
+    }
+    else {
+      Governmental(target).resetInvestment();
+    }
+  }
+}
+```
+
+--- Contract: SC_051 ---
+```solidity
+pragma solidity ^0.4.0;
+contract lottopollo {
+  address leader;
+  uint    timestamp;
+  function payOut(uint rand) internal {
+    if ( rand> 0 && now - rand > 24 hours ) {
+      msg.sender.send( msg.value );
+
+      if ( this.balance > 0 ) {
+        leader.send( this.balance );
+      }
+    }
+    else if ( msg.value >= 1 ether ) {
+      leader = msg.sender;
+      timestamp = rand;
+    }
+  }
+  function randomGen() constant returns (uint randomNumber) {
+      return block.timestamp;   
+    }
+  function draw(uint seed){
+    uint randomNumber=randomGen(); 
+    payOut(randomNumber);
+  }
+}
+```
+
+--- Contract: SC_052 ---
+```solidity
+pragma solidity ^0.4.9;
+
+library Deck {
+
+	function deal(address player, uint8 cardNumber) internal returns (uint8) {
+		uint b = block.number;
+		uint timestamp = block.timestamp;
+		return uint8(uint256(keccak256(block.blockhash(b), player, cardNumber, timestamp)) % 52);
+	}
+
+	function valueOf(uint8 card, bool isBigAce) internal constant returns (uint8) {
+		uint8 value = card / 4;
+		if (value == 0 || value == 11 || value == 12) {
+			return 10;
+		}
+		if (value == 1 && isBigAce) {
+			return 11;
+		}
+		return value;
+	}
+
+	function isAce(uint8 card) internal constant returns (bool) {
+		return card / 4 == 1;
+	}
+
+	function isTen(uint8 card) internal constant returns (bool) {
+		return card / 4 == 10;
+	}
+}
+
+contract BlackJack {
+	using Deck for *;
+
+	uint public minBet = 50 finney;
+	uint public maxBet = 5 ether;
+
+	uint8 BLACKJACK = 21;
+
+  enum GameState { Ongoing, Player, Tie, House }
+
+	struct Game {
+		address player;
+		uint bet;
+
+		uint8[] houseCards;
+		uint8[] playerCards;
+
+		GameState state;
+		uint8 cardsDealt;
+	}
+
+	mapping (address => Game) public games;
+
+	modifier gameIsGoingOn() {
+		if (games[msg.sender].player == 0 || games[msg.sender].state != GameState.Ongoing) {
+			throw;
+		}
+		_;
+	}
+
+	event Deal(
+        bool isUser,
+        uint8 _card
+    );
+
+    event GameStatus(
+    	uint8 houseScore,
+    	uint8 houseScoreBig,
+    	uint8 playerScore,
+    	uint8 playerScoreBig
+    );
+
+    event Log(
+    	uint8 value
+    );
+
+	function BlackJack() {
+
+	}
+
+	function () payable {
+
+	}
+
+	function deal() public payable {
+		if (games[msg.sender].player != 0 && games[msg.sender].state == GameState.Ongoing) {
+			throw;
+		}
+
+		if (msg.value < minBet || msg.value > maxBet) {
+			throw;
+		}
+
+		uint8[] memory houseCards = new uint8[](1);
+		uint8[] memory playerCards = new uint8[](2);
+
+		playerCards[0] = Deck.deal(msg.sender, 0);
+		Deal(true, playerCards[0]);
+		houseCards[0] = Deck.deal(msg.sender, 1);
+		Deal(false, houseCards[0]);
+		playerCards[1] = Deck.deal(msg.sender, 2);
+		Deal(true, playerCards[1]);
+
+		games[msg.sender] = Game({
+			player: msg.sender,
+			bet: msg.value,
+			houseCards: houseCards,
+			playerCards: playerCards,
+			state: GameState.Ongoing,
+			cardsDealt: 3
+		});
+
+		checkGameResult(games[msg.sender], false);
+	}
+
+	function hit() public gameIsGoingOn {
+		uint8 nextCard = games[msg.sender].cardsDealt;
+		games[msg.sender].playerCards.push(Deck.deal(msg.sender, nextCard));
+		games[msg.sender].cardsDealt = nextCard + 1;
+		Deal(true, games[msg.sender].playerCards[games[msg.sender].playerCards.length - 1]);
+		checkGameResult(games[msg.sender], false);
+	}
+
+	function stand() public gameIsGoingOn {
+
+		var (houseScore, houseScoreBig) = calculateScore(games[msg.sender].houseCards);
+
+		while (houseScoreBig < 17) {
+			uint8 nextCard = games[msg.sender].cardsDealt;
+			uint8 newCard = Deck.deal(msg.sender, nextCard);
+			games[msg.sender].houseCards.push(newCard);
+			games[msg.sender].cardsDealt = nextCard + 1;
+			houseScoreBig += Deck.valueOf(newCard, true);
+			Deal(false, newCard);
+		}
+
+		checkGameResult(games[msg.sender], true);
+	}
+
+	function checkGameResult(Game game, bool finishGame) private {
+		var (houseScore, houseScoreBig) = calculateScore(game.houseCards);
+		var (playerScore, playerScoreBig) = calculateScore(game.playerCards);
+
+		GameStatus(houseScore, houseScoreBig, playerScore, playerScoreBig);
+
+		if (houseScoreBig == BLACKJACK || houseScore == BLACKJACK) {
+			if (playerScore == BLACKJACK || playerScoreBig == BLACKJACK) {
+				if (!msg.sender.send(game.bet)) throw;
+				games[msg.sender].state = GameState.Tie;
+				return;
+			} else {
+				games[msg.sender].state = GameState.House;
+				return;
+			}
+		} else {
+			if (playerScore == BLACKJACK || playerScoreBig == BLACKJACK) {
+				if (game.playerCards.length == 2 && (Deck.isTen(game.playerCards[0]) || Deck.isTen(game.playerCards[1]))) {
+					if (!msg.sender.send((game.bet * 5) / 2)) throw;
+				} else {
+					if (!msg.sender.send(game.bet * 2)) throw;
+				}
+				games[msg.sender].state = GameState.Player;
+				return;
+			} else {
+
+				if (playerScore > BLACKJACK) {
+					Log(1);
+					games[msg.sender].state = GameState.House;
+					return;
+				}
+
+				if (!finishGame) {
+					return;
+				}
+
+				uint8 playerShortage = 0;
+				uint8 houseShortage = 0;
+
+				if (playerScoreBig > BLACKJACK) {
+					if (playerScore > BLACKJACK) {
+						games[msg.sender].state = GameState.House;
+						return;
+					} else {
+						playerShortage = BLACKJACK - playerScore;
+					}
+				} else {
+					playerShortage = BLACKJACK - playerScoreBig;
+				}
+
+				if (houseScoreBig > BLACKJACK) {
+					if (houseScore > BLACKJACK) {
+						if (!msg.sender.send(game.bet * 2)) throw;
+						games[msg.sender].state = GameState.Player;
+						return;
+					} else {
+						houseShortage = BLACKJACK - houseScore;
+					}
+				} else {
+					houseShortage = BLACKJACK - houseScoreBig;
+				}
+
+				if (houseShortage == playerShortage) {
+					if (!msg.sender.send(game.bet)) throw;
+					games[msg.sender].state = GameState.Tie;
+				} else if (houseShortage > playerShortage) {
+					if (!msg.sender.send(game.bet * 2)) throw;
+					games[msg.sender].state = GameState.Player;
+				} else {
+					games[msg.sender].state = GameState.House;
+				}
+			}
+		}
+	}
+
+	function calculateScore(uint8[] cards) private constant returns (uint8, uint8) {
+		uint8 score = 0;
+		uint8 scoreBig = 0;
+		bool bigAceUsed = false;
+		for (uint i = 0; i < cards.length; ++i) {
+			uint8 card = cards[i];
+			if (Deck.isAce(card) && !bigAceUsed) {
+				scoreBig += Deck.valueOf(card, true);
+				bigAceUsed = true;
+			} else {
+				scoreBig += Deck.valueOf(card, false);
+			}
+			score += Deck.valueOf(card, false);
+		}
+		return (score, scoreBig);
+	}
+
+	function getPlayerCard(uint8 id) public gameIsGoingOn constant returns(uint8) {
+		if (id < 0 || id > games[msg.sender].playerCards.length) {
+			throw;
+		}
+		return games[msg.sender].playerCards[id];
+	}
+
+	function getHouseCard(uint8 id) public gameIsGoingOn constant returns(uint8) {
+		if (id < 0 || id > games[msg.sender].houseCards.length) {
+			throw;
+		}
+		return games[msg.sender].houseCards[id];
+	}
+
+	function getPlayerCardsNumber() public gameIsGoingOn constant returns(uint) {
+		return games[msg.sender].playerCards.length;
+	}
+
+	function getHouseCardsNumber() public gameIsGoingOn constant returns(uint) {
+		return games[msg.sender].houseCards.length;
+	}
+
+	function getGameState() public constant returns (uint8) {
+		if (games[msg.sender].player == 0) {
+			throw;
+		}
+
+		Game game = games[msg.sender];
+
+		if (game.state == GameState.Player) {
+			return 1;
+		}
+		if (game.state == GameState.House) {
+			return 2;
+		}
+		if (game.state == GameState.Tie) {
+			return 3;
+		}
+
+		return 0;
+	}
+
+}
+```
+
+--- Contract: SC_053 ---
+```solidity
+pragma solidity ^0.4.16;
+
+contract Ethraffle_v4b {
+    struct Contestant {
+        address addr;
+        uint raffleId;
+    }
+
+    event RaffleResult(
+        uint raffleId,
+        uint winningNumber,
+        address winningAddress,
+        address seed1,
+        address seed2,
+        uint seed3,
+        bytes32 randHash
+    );
+
+    event TicketPurchase(
+        uint raffleId,
+        address contestant,
+        uint number
+    );
+
+    event TicketRefund(
+        uint raffleId,
+        address contestant,
+        uint number
+    );
+
+    uint public constant prize = 2.5 ether;
+    uint public constant fee = 0.03 ether;
+    uint public constant totalTickets = 50;
+    uint public constant pricePerTicket = (prize + fee) / totalTickets;
+    address feeAddress;
+
+    bool public paused = false;
+    uint public raffleId = 1;
+    uint public blockNumber = block.number;
+    uint nextTicket = 0;
+    mapping (uint => Contestant) contestants;
+    uint[] gaps;
+
+    function Ethraffle_v4b() public {
+        feeAddress = msg.sender;
+    }
+
+    function () payable public {
+        buyTickets();
+    }
+
+    function buyTickets() payable public {
+        if (paused) {
+            msg.sender.transfer(msg.value);
+            return;
+        }
+
+        uint moneySent = msg.value;
+
+        while (moneySent >= pricePerTicket && nextTicket < totalTickets) {
+            uint currTicket = 0;
+            if (gaps.length > 0) {
+                currTicket = gaps[gaps.length-1];
+                gaps.length--;
+            } else {
+                currTicket = nextTicket++;
+            }
+
+            contestants[currTicket] = Contestant(msg.sender, raffleId);
+            TicketPurchase(raffleId, msg.sender, currTicket);
+            moneySent -= pricePerTicket;
+        }
+
+        if (nextTicket == totalTickets) {
+            chooseWinner();
+        }
+
+        if (moneySent > 0) {
+            msg.sender.transfer(moneySent);
+        }
+    }
+
+    function chooseWinner() private {
+        address seed1 = contestants[uint(block.coinbase) % totalTickets].addr;
+        address seed2 = contestants[uint(msg.sender) % totalTickets].addr;
+        uint seed3 = block.difficulty;
+        bytes32 randHash = keccak256(seed1, seed2, seed3);
+
+        uint winningNumber = uint(randHash) % totalTickets;
+        address winningAddress = contestants[winningNumber].addr;
+        RaffleResult(raffleId, winningNumber, winningAddress, seed1, seed2, seed3, randHash);
+
+        raffleId++;
+        nextTicket = 0;
+        blockNumber = block.number;
+
+        winningAddress.transfer(prize);
+        feeAddress.transfer(fee);
+    }
+
+    function getRefund() public {
+        uint refund = 0;
+        for (uint i = 0; i < totalTickets; i++) {
+            if (msg.sender == contestants[i].addr && raffleId == contestants[i].raffleId) {
+                refund += pricePerTicket;
+                contestants[i] = Contestant(address(0), 0);
+                gaps.push(i);
+                TicketRefund(raffleId, msg.sender, i);
+            }
+        }
+
+        if (refund > 0) {
+            msg.sender.transfer(refund);
+        }
+    }
+
+    function endRaffle() public {
+        if (msg.sender == feeAddress) {
+            paused = true;
+
+            for (uint i = 0; i < totalTickets; i++) {
+                if (raffleId == contestants[i].raffleId) {
+                    TicketRefund(raffleId, contestants[i].addr, i);
+                    contestants[i].addr.transfer(pricePerTicket);
+                }
+            }
+
+            RaffleResult(raffleId, totalTickets, address(0), address(0), address(0), 0, 0);
+            raffleId++;
+            nextTicket = 0;
+            blockNumber = block.number;
+            gaps.length = 0;
+        }
+    }
+
+    function togglePause() public {
+        if (msg.sender == feeAddress) {
+            paused = !paused;
+        }
+    }
+
+    function kill() public {
+        if (msg.sender == feeAddress) {
+            selfdestruct(feeAddress);
+        }
+    }
+}
+```
+
+--- Contract: SC_054 ---
+```solidity
+pragma solidity ^0.4.21;
+
+contract GuessTheRandomNumberChallenge {
+    uint8 answer;
+
+    function GuessTheRandomNumberChallenge() public payable {
+        require(msg.value == 1 ether);
+        answer = uint8(keccak256(block.blockhash(block.number - 1), now));
+    }
+
+    function isComplete() public view returns (bool) {
+        return address(this).balance == 0;
+    }
+
+    function guess(uint8 n) public payable {
+        require(msg.value == 1 ether);
+
+        if (n == answer) {
+            msg.sender.transfer(2 ether);
+        }
+    }
+}
+```
+
+Analyze all 27 contracts above. Start with ---CONTRACT: SC_028---

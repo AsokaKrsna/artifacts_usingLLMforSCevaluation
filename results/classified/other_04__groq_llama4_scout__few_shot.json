@@ -1,0 +1,17 @@
+{
+  "contract_id": "other_04",
+  "contract_file": "contracts/vulnerable/other/other_04_frontrun.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Front-Running",
+  "solidity_version": "0.8.0",
+  "model_key": "groq_llama4_scout",
+  "model_name": "Llama 4 Scout 17B",
+  "model_tier": "Open-Source Mid",
+  "prompt_strategy": "few_shot",
+  "response": "### Analysis Report\n\n#### Vulnerability Type: Re-entrancy\n#### Severity: Critical\n#### Location: `solve()` function\n- **Line Description:** The issue lies in the order of operations within the `solve()` function, specifically after the `require` statements and before the state update.\n\n#### Description:\nThe contract is vulnerable to re-entrancy attacks. The `solve()` function first checks if the solution is correct and then updates the state variables (`solved = true; winner = msg.sender;`). However, it makes an external call to `msg.sender` with a transfer of funds (`(bool sent, ) = payable(msg.sender).call{value: reward}(\"\");`) **after** setting the winner but **before** checking if the contract's state could be altered by an attacker through re-entry.\n\nAn attacker could exploit this by creating a contract that re-enters the `solve()` function before the state variables are effectively secured, potentially draining funds or manipulating the contract's state unexpectedly.\n\n#### Potential Impact:\n- **Complete drainage of contract funds:** An attacker could re-enter the `solve()` function multiple times, draining the contract's funds.\n- **Manipulation of contract state:** Beyond financial gain, an attacker could manipulate the contract's state, affecting its intended functionality.\n\n### Recommendations:\n1. **Apply the Checks-Effects-Interactions Pattern:** Move state updates before external calls. \n\n### Secure Version:\n```solidity\ncontract SecureFrontRunnable {\n    bytes32 public solutionHash;\n    address public winner;\n    uint256 public reward;\n    bool public solved;\n\n    constructor(bytes32 _solutionHash) payable {\n        solutionHash = _solutionHash;\n        reward = msg.value;\n    }\n\n    function solve(string memory _solution) public {\n        require(!solved, \"Already solved\");\n        require(keccak256(abi.encodePacked(_solution)) == solutionHash, \"Wrong\");\n        \n        solved = true;\n        winner = msg.sender;\n        \n        // Move external call to after state updates\n        (bool sent, ) = payable(msg.sender).call{value: reward}(\"\");\n        require(sent, \"Failed\");\n    }\n}\n```\n\n### Conclusion:\nThe provided contract, `FrontRunnable`, contains a **Critical** vulnerability of type **Re-entrancy** within the `solve()` function. Implementing the checks-effects-interactions pattern by moving state updates before external calls can mitigate this vulnerability.",
+  "error": null,
+  "timestamp": "2026-04-16T07:43:14.863192",
+  "source": "Custom",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}

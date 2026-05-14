@@ -1,0 +1,22 @@
+{
+  "contract_id": "reentrancy_05",
+  "contract_file": "contracts/vulnerable/reentrancy/reentrancy_05.sol",
+  "ground_truth_vulnerable": true,
+  "ground_truth_vuln_type": "Re-entrancy (Broken Mutex)",
+  "solidity_version": "0.8.0",
+  "model_key": "deepseek_v3_thinking",
+  "model_name": "DeepSeek v3.2 Thinking",
+  "model_tier": "Open-Source Frontier",
+  "prompt_strategy": "few_shot",
+  "response": "VULNERABILITY DETECTED\nType: Re-entrancy\nSeverity: Critical\nConfidence: High\nDescription: Lock flag is set after external call, allowing re-entrancy before state update.",
+  "error": null,
+  "timestamp": "2026-04-17T03:06:10.369893",
+  "source": "Custom",
+  "source_file": "fewshot\\fewshot_deepseekv3.2_thinking.txt",
+  "parsed_vulnerable": true,
+  "parsed_vuln_type": "Re-entrancy",
+  "parsed_severity": "Critical",
+  "parsed_confidence": "High",
+  "model_says_vulnerable": true,
+  "classification": "TP"
+}
